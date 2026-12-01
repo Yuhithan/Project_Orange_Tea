@@ -103,6 +103,7 @@ file(GLOB_RECURSE ORTOS_KERNEL_HEADERS CONFIGURE_DEPENDS
     "${ORTOS_INCLUDE_DIR}/apps/shell/shell.h"
     "${ORTOS_INCLUDE_DIR}/${ORTOS_BOOT_ARCH}/*.h"
     "${ORTOS_INCLUDE_DIR}/custom/text.h"
+    "${ORTOS_INCLUDE_DIR}/custom/font.h"
 )
 
 # ============================================================================

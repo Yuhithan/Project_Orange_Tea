@@ -137,8 +137,8 @@ void console_update_cursor(void)
 void console_scroll(void)
 {
     if (framebuffer_is_ready()) {
-        framebuffer_scroll(8);
-        console_row = (framebuffer_height() / 8) - 1;
+        framebuffer_scroll(16);
+        console_row = (framebuffer_height() / 16) - 1;
         return;
     }
 
@@ -308,10 +308,10 @@ void putchar_(char character)
             console_column--;
             if (framebuffer_is_ready()) {
                 framebuffer_draw_char(
-                    console_column * 16,
+                    console_column * 8,
                     console_row * 16,
                     ' ',
-                    0x000000, 2);
+                    0x000000, 1);
             }
             else {
                 VIDEO_MEMORY[console_row * VIDEO_COLUMNS + console_column] =
@@ -322,10 +322,10 @@ void putchar_(char character)
     else {
         if (framebuffer_is_ready()) {
             framebuffer_draw_char(
-                console_column * 16,
+                console_column * 8,
                 console_row * 16,
                 character,
-                0x66FF33, 2);
+                0xFF6600, 1);
             console_column++;
 
             if (console_column >= framebuffer_width() / 8) {
@@ -347,7 +347,7 @@ void putchar_(char character)
     }
 
     if (framebuffer_is_ready() &&
-        console_row >= framebuffer_height() / 8) {
+        console_row >= framebuffer_height() / 16) {
         console_scroll();
     }
     else if (!framebuffer_is_ready() && console_row >= VIDEO_ROWS) {

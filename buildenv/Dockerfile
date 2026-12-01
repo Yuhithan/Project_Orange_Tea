@@ -3,6 +3,8 @@ FROM randomdude/gcc-cross-x86_64-elf
 
 ENV DEBIAN_FRONTEND=noninteractive
 
+# APT ASSETS
+
 RUN apt-get update && apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
         curl \
@@ -18,7 +20,16 @@ RUN apt-get update && apt-get upgrade -y && \
         ca-certificates \
         qemu-system-x86 \
         mtools \
+        python3 \
+        python3-venv \
     && rm -rf /var/lib/apt/lists/*
+
+# PYTHON TOOLS BUILD ASSETS
+
+RUN python3 -m venv /opt/font-tools && \
+    /opt/font-tools/bin/pip install --no-cache-dir Pillow
+
+ENV PATH="/opt/font-tools/bin:${PATH}"
 
 # Install Rust
 ENV RUSTUP_HOME=/root/.rustup

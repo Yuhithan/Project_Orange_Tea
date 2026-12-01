@@ -132,6 +132,7 @@ src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/src/
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/core/bool.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/core/irq.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/core/memory.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/custom/font.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/custom/text.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/drivers/keyboard.h
@@ -154,6 +155,7 @@ src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/src/drivers/
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/core/bool.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/core/irq.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/core/memory.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/custom/font.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/custom/text.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/drivers/keyboard.h
@@ -176,6 +178,7 @@ src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/src/arch/x86
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/core/bool.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/core/irq.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/core/memory.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/custom/font.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/custom/text.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/drivers/keyboard.h
@@ -198,6 +201,7 @@ src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/src/dri
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/core/bool.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/core/irq.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/core/memory.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/custom/font.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/custom/text.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/drivers/keyboard.h
@@ -220,6 +224,7 @@ src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/src/kernel/
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/core/bool.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/core/irq.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/core/memory.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/custom/font.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/custom/text.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/drivers/keyboard.h
@@ -242,6 +247,7 @@ src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/src/kerne
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/core/bool.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/core/irq.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/core/memory.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/custom/font.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/custom/text.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/drivers/keyboard.h
@@ -264,6 +270,7 @@ src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/src/drivers/
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/core/bool.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/core/irq.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/core/memory.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/custom/font.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/custom/text.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/drivers/keyboard.h
@@ -286,6 +293,7 @@ src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/src/drivers
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/core/bool.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/core/irq.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/core/memory.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/custom/font.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/custom/text.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/drivers/keyboard.h
@@ -308,6 +316,7 @@ src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/src/drive
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/core/bool.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/core/irq.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/core/memory.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/custom/font.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/custom/text.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/drivers/keyboard.h
@@ -330,6 +339,7 @@ src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/src/drivers/
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/core/bool.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/core/irq.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/core/memory.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/custom/font.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/custom/text.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/drivers/keyboard.h
@@ -352,6 +362,7 @@ src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/src/drivers/
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/core/bool.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/core/irq.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/core/memory.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/custom/font.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/custom/text.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/drivers/keyboard.h
@@ -374,6 +385,7 @@ src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/src/userla
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/core/bool.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/core/irq.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/core/memory.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/custom/font.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/custom/text.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/drivers/keyboard.h
@@ -396,6 +408,7 @@ src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/src/userl
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/core/bool.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/core/irq.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/core/memory.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/custom/font.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/custom/text.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/drivers/keyboard.h
@@ -418,6 +431,7 @@ src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/src/custom/
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/core/bool.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/core/irq.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/core/memory.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/custom/font.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/custom/text.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/drivers/framebuffer.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/drivers/keyboard.h

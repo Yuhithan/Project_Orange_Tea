@@ -1,6 +1,10 @@
 #include "userland/shell/shell.h"
 #include "custom/text.h"
 #include "drivers/printf.h"
+#include "fat/fat.h"
+#include "fat/storage.h"
+
+#include <stdint.h>
 
 #define SHELL_PROMPT "Shell$ "
 #define SHELL_INPUT_SIZE 64
@@ -13,6 +17,114 @@ static int shell_command_equals(const char *command, const char *expected)
     }
 
     return *command == '\0' && *expected == '\0';
+}
+
+static const char *shell_command_argument(const char *command,
+                                         const char *prefix)
+{
+    while (*prefix != '\0' && *command == *prefix) {
+        command++;
+        prefix++;
+    }
+
+    return *prefix == '\0' ? command : 0;
+}
+
+static void shell_print_short_name(const FAT_DirectoryEntry *entry)
+{
+    char name[13];
+    size_t position = 0;
+    size_t base_length = 8;
+    size_t extension_length = 3;
+
+    while (base_length > 0 && entry->Name[base_length - 1] == ' ') {
+        base_length--;
+    }
+    while (extension_length > 0 &&
+           entry->Name[8 + extension_length - 1] == ' ') {
+        extension_length--;
+    }
+
+    for (size_t i = 0; i < base_length; i++) {
+        name[position++] = (char)entry->Name[i];
+    }
+    if (extension_length > 0) {
+        name[position++] = '.';
+        for (size_t i = 0; i < extension_length; i++) {
+            name[position++] = (char)entry->Name[8 + i];
+        }
+    }
+    name[position] = '\0';
+    printf_("%s", name);
+}
+
+static void shell_list_directory(const char *path)
+{
+    DISK *disk = storage_get_disk();
+    if (disk == 0) {
+        printf_("Storage is not mounted.\n");
+        return;
+    }
+
+    FAT_File *directory = FAT_Open(disk, path);
+    if (directory == 0) {
+        return;
+    }
+    if (!directory->IsDirectory) {
+        printf_("%s is not a directory.\n", path);
+        FAT_Close(directory);
+        return;
+    }
+
+    FAT_DirectoryEntry entry;
+    while (FAT_ReadEntry(disk, directory, &entry)) {
+        if (entry.Name[0] == 0) {
+            break;
+        }
+        if (entry.Name[0] == 0xE5 ||
+            entry.Attributes == FAT_ATTRIBUTE_LFN ||
+            (entry.Attributes & FAT_ATTRIBUTE_VOLUME_ID) != 0) {
+            continue;
+        }
+
+        shell_print_short_name(&entry);
+        if ((entry.Attributes & FAT_ATTRIBUTE_DIRECTORY) != 0) {
+            printf_("  <DIR>\n");
+        } else {
+            printf_("  %u bytes\n", (unsigned int)entry.Size);
+        }
+    }
+    FAT_Close(directory);
+}
+
+static void shell_print_file(const char *path)
+{
+    uint8_t buffer[128];
+
+    DISK *disk = storage_get_disk();
+    if (disk == 0) {
+        printf_("Storage is not mounted.\n");
+        return;
+    }
+
+    FAT_File *file = FAT_Open(disk, path);
+    if (file == 0) {
+        return;
+    }
+    if (file->IsDirectory) {
+        printf_("%s is a directory.\n", path);
+        FAT_Close(file);
+        return;
+    }
+
+    uint32_t bytes_read;
+    while ((bytes_read = FAT_Read(disk, file, sizeof(buffer), buffer)) != 0) {
+        for (uint32_t i = 0; i < bytes_read; i++) {
+            printf_("%c", (char)buffer[i]);
+        }
+    }
+    FAT_Close(file);
+    printf_("\n");
 }
 
 static void shell_handle_keyboard(struct KeyboardEvent event)
@@ -46,7 +158,8 @@ void shell_loop(void)
                 printf_("fastfetch\n");
                 printf_("echo\n");
                 printf_("hello\n");
-                printf_("readDisk\n");
+                printf_("ls [path]\n");
+                printf_("cat <file>\n");
                 printf_("===============\n");
             }
             else if (shell_command_equals(command, "fastfetch")) {
@@ -97,6 +210,27 @@ void shell_loop(void)
             }
             else if (shell_command_equals(command, "hello")) {
                 printf_("Hello, USER!!\n");
+            }
+            else if (shell_command_equals(command, "ls")) {
+                shell_list_directory("/");
+            }
+            else if (shell_command_argument(command, "ls ") != 0) {
+                const char *path = shell_command_argument(command, "ls ");
+                while (*path == ' ') {
+                    path++;
+                }
+                shell_list_directory(*path == '\0' ? "/" : path);
+            }
+            else if (shell_command_argument(command, "cat ") != 0) {
+                const char *path = shell_command_argument(command, "cat ");
+                while (*path == ' ') {
+                    path++;
+                }
+                if (*path == '\0') {
+                    printf_("Usage: cat <file>\n");
+                } else {
+                    shell_print_file(path);
+                }
             }
             else if (shell_command_equals(command, "calc")) {
                 printf_("use calc for\n use +-*/\n");

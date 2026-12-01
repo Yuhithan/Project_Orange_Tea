@@ -20,6 +20,8 @@
 #define ATA_LBA28_MAX 0x0FFFFFFF
 #define ATA_POLL_LIMIT 1000000U
 
+static bool ata_read_sector(uint32_t lba, uint8_t *buffer);
+
 static void ata_delay_400ns(void)
 {
     for (unsigned int i = 0; i < 4; i++) {
@@ -61,7 +63,7 @@ static bool ata_wait_for_data(void)
     return false;
 }
 
-bool disk_read_sector(uint32_t lba, uint8_t *buffer)
+static bool ata_read_sector(uint32_t lba, uint8_t *buffer)
 {
     if (buffer == 0 || lba > ATA_LBA28_MAX) {
         return false;
@@ -94,6 +96,40 @@ bool disk_read_sector(uint32_t lba, uint8_t *buffer)
         uint16_t word = port_inw(ATA_DATA);
         buffer[i * 2] = (uint8_t)(word & 0xFF);
         buffer[i * 2 + 1] = (uint8_t)(word >> 8);
+    }
+
+    return true;
+}
+
+bool Disk_Init(DISK *disk)
+{
+    uint8_t boot_sector[512];
+
+    if (disk == 0 || !ata_read_sector(0, boot_sector)) {
+        return false;
+    }
+
+    disk->id = 0x80;
+    disk->cylinders = 0;
+    disk->sectors = 0;
+    disk->heads = 0;
+    return true;
+}
+
+bool Disk_Read_Sectors(DISK *disk, uint32_t lba, uint8_t sectors,
+                       void *data_out)
+{
+    uint8_t *buffer = data_out;
+
+    if (disk == 0 || buffer == 0 || sectors == 0 ||
+        lba > ATA_LBA28_MAX - (uint32_t)(sectors - 1)) {
+        return false;
+    }
+
+    for (uint8_t sector = 0; sector < sectors; sector++) {
+        if (!ata_read_sector(lba + sector, buffer + (uint32_t)sector * 512)) {
+            return false;
+        }
     }
 
     return true;

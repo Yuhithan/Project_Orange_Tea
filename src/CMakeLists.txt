@@ -67,6 +67,9 @@ set(ORTOS_KERNEL_C_SOURCES
     "${ORTOS_SOURCE_DIR}/drivers/keyboard/keyboard.c"
     "${ORTOS_SOURCE_DIR}/drivers/framebuffer.c"
     "${ORTOS_SOURCE_DIR}/custom/text.c"
+    "${ORTOS_SOURCE_DIR}/fat/disk.c"
+    "${ORTOS_SOURCE_DIR}/fat/fat.c"
+    "${ORTOS_SOURCE_DIR}/fat/storage.c"
 )
 
 # ============================================================================
@@ -104,6 +107,7 @@ file(GLOB_RECURSE ORTOS_KERNEL_HEADERS CONFIGURE_DEPENDS
     "${ORTOS_INCLUDE_DIR}/${ORTOS_BOOT_ARCH}/*.h"
     "${ORTOS_INCLUDE_DIR}/custom/text.h"
     "${ORTOS_INCLUDE_DIR}/custom/font.h"
+    "${ORTOS_INCLUDE_DIR}/fat/*.h"
 )
 
 # ============================================================================

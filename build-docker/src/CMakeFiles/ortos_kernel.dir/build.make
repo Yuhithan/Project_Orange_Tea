@@ -82,6 +82,9 @@ kernel.bin: src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o
 kernel.bin: src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o
 kernel.bin: src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o
 kernel.bin: src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o
+kernel.bin: src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o
+kernel.bin: src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o
+kernel.bin: src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o
 kernel.bin: src/ortos-objects/boot_header_ce191ae3c0a9a4e4e5217693e3506a37.o
 kernel.bin: src/ortos-objects/boot_interrupts_5ff4a087cbaa0f2fad87f5e5f6d811cb.o
 kernel.bin: src/ortos-objects/boot_main_860698b57555b2ca1a95238089798c43.o
@@ -91,7 +94,7 @@ kernel.bin: src/ortos-objects/boot_port_3bac6938651790e6ac23d012af104c5c.o
 kernel.bin: src/ortos-objects/boot_idt__7df21b57a4ce99fc9abe0d406b1d0f65.o
 kernel.bin: /root/env/targets/x86_64/linker.ld
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating ../kernel.bin"
-	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-ld -n -o /root/env/build-docker/src/../kernel.bin -T /root/env/targets/x86_64/linker.ld /root/env/build-docker/src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o /root/env/build-docker/src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o /root/env/build-docker/src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o /root/env/build-docker/src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o /root/env/build-docker/src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o /root/env/build-docker/src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o /root/env/build-docker/src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o /root/env/build-docker/src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o /root/env/build-docker/src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o /root/env/build-docker/src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o /root/env/build-docker/src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o /root/env/build-docker/src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o /root/env/build-docker/src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o /root/env/build-docker/src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o /root/env/build-docker/src/ortos-objects/boot_header_ce191ae3c0a9a4e4e5217693e3506a37.o /root/env/build-docker/src/ortos-objects/boot_interrupts_5ff4a087cbaa0f2fad87f5e5f6d811cb.o /root/env/build-docker/src/ortos-objects/boot_main_860698b57555b2ca1a95238089798c43.o /root/env/build-docker/src/ortos-objects/boot_main64_ba2483b78033103f456e72f07df4c49e.o /root/env/build-docker/src/ortos-objects/boot_x86_64_f0aae9baa25b0d0d76450da99fe80b18.o /root/env/build-docker/src/ortos-objects/boot_port_3bac6938651790e6ac23d012af104c5c.o /root/env/build-docker/src/ortos-objects/boot_idt__7df21b57a4ce99fc9abe0d406b1d0f65.o
+	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-ld -n -o /root/env/build-docker/src/../kernel.bin -T /root/env/targets/x86_64/linker.ld /root/env/build-docker/src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o /root/env/build-docker/src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o /root/env/build-docker/src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o /root/env/build-docker/src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o /root/env/build-docker/src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o /root/env/build-docker/src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o /root/env/build-docker/src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o /root/env/build-docker/src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o /root/env/build-docker/src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o /root/env/build-docker/src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o /root/env/build-docker/src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o /root/env/build-docker/src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o /root/env/build-docker/src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o /root/env/build-docker/src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o /root/env/build-docker/src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o /root/env/build-docker/src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o /root/env/build-docker/src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o /root/env/build-docker/src/ortos-objects/boot_header_ce191ae3c0a9a4e4e5217693e3506a37.o /root/env/build-docker/src/ortos-objects/boot_interrupts_5ff4a087cbaa0f2fad87f5e5f6d811cb.o /root/env/build-docker/src/ortos-objects/boot_main_860698b57555b2ca1a95238089798c43.o /root/env/build-docker/src/ortos-objects/boot_main64_ba2483b78033103f456e72f07df4c49e.o /root/env/build-docker/src/ortos-objects/boot_x86_64_f0aae9baa25b0d0d76450da99fe80b18.o /root/env/build-docker/src/ortos-objects/boot_port_3bac6938651790e6ac23d012af104c5c.o /root/env/build-docker/src/ortos-objects/boot_idt__7df21b57a4ce99fc9abe0d406b1d0f65.o
 
 src/ortos-objects/boot_header_ce191ae3c0a9a4e4e5217693e3506a37.o: /root/env/src/arch/x86_64/boot/header.asm
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Generating ortos-objects/boot_header_ce191ae3c0a9a4e4e5217693e3506a37.o"
@@ -128,6 +131,64 @@ src/ortos-objects/boot_x86_64_f0aae9baa25b0d0d76450da99fe80b18.o: /root/env/src/
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/bin/nasm -f elf64 /root/env/src/arch/x86_64/boot/x86_64.asm -o /root/env/build-docker/src/ortos-objects/boot_x86_64_f0aae9baa25b0d0d76450da99fe80b18.o
 
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/src/fat/disk.c
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/core/bool.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/core/irq.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/core/memory.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/custom/font.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/custom/text.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/drivers/framebuffer.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/drivers/keyboard.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/drivers/printf.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/drivers/vga.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/drivers/video.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/fat/disk.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/fat/fat.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/fat/storage.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/fat/string.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/fat/vfs.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/gdt.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/idt.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/pic.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/port\ copy.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/port.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/ps2.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/rtc.h
+src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o: /root/env/include/x86_64/x86_64.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Generating ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o"
+	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
+	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/fat/disk.c -o /root/env/build-docker/src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o -I/root/env/include
+
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/src/fat/fat.c
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/core/bool.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/core/irq.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/core/memory.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/custom/font.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/custom/text.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/drivers/framebuffer.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/drivers/keyboard.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/drivers/printf.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/drivers/vga.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/drivers/video.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/fat/disk.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/fat/fat.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/fat/storage.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/fat/string.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/fat/vfs.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/gdt.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/idt.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/pic.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/port\ copy.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/port.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/ps2.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/rtc.h
+src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o: /root/env/include/x86_64/x86_64.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Generating ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o"
+	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
+	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/fat/fat.c -o /root/env/build-docker/src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o -I/root/env/include
+
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/src/drivers/framebuffer.c
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/core/bool.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/core/irq.h
@@ -139,6 +200,12 @@ src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/incl
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/drivers/printf.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/drivers/vga.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/drivers/video.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/fat/disk.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/fat/fat.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/fat/storage.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/fat/string.h
+src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/fat/vfs.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/x86_64/pic.h
@@ -147,7 +214,7 @@ src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/incl
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Generating ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Generating ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/framebuffer.c -o /root/env/build-docker/src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o -I/root/env/include
 
@@ -162,6 +229,12 @@ src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/driv
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/drivers/printf.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/drivers/vga.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/drivers/video.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/fat/disk.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/fat/fat.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/fat/storage.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/fat/string.h
+src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/fat/vfs.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_64/pic.h
@@ -170,7 +243,7 @@ src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Generating ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Generating ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/idt.c -o /root/env/build-docker/src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o -I/root/env/include
 
@@ -185,6 +258,12 @@ src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/driv
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/drivers/printf.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/drivers/vga.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/drivers/video.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/fat/disk.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/fat/fat.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/fat/storage.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/fat/string.h
+src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/fat/vfs.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_64/pic.h
@@ -193,7 +272,7 @@ src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Generating ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Generating ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/arch/x86_64/interrupts/irq.c -o /root/env/build-docker/src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o -I/root/env/include
 
@@ -208,6 +287,12 @@ src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/drivers/printf.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/drivers/vga.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/drivers/video.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/fat/disk.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/fat/fat.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/fat/storage.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/fat/string.h
+src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/fat/vfs.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/x86_64/pic.h
@@ -216,7 +301,7 @@ src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Generating ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Generating ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/keyboard/keyboard.c -o /root/env/build-docker/src/ortos-objects/keyboard_c61c887baa3a65f59c312df80553a306.o -I/root/env/include
 
@@ -231,6 +316,12 @@ src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/dri
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/drivers/printf.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/drivers/vga.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/drivers/video.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/fat/disk.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/fat/fat.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/fat/storage.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/fat/string.h
+src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/fat/vfs.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86_64/pic.h
@@ -239,7 +330,7 @@ src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Generating ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Generating ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/kernel/main.c -o /root/env/build-docker/src/ortos-objects/main_85606f633508dfd2c25a35641ec115f5.o -I/root/env/include
 
@@ -254,6 +345,12 @@ src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/d
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/drivers/printf.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/drivers/vga.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/drivers/video.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/fat/disk.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/fat/fat.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/fat/storage.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/fat/string.h
+src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/fat/vfs.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x86_64/pic.h
@@ -262,7 +359,7 @@ src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Generating ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Generating ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/kernel/memory/memory.c -o /root/env/build-docker/src/ortos-objects/memory_32c39ea0950877dfbbf1ebfe5fa28b5a.o -I/root/env/include
 
@@ -277,6 +374,12 @@ src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/driv
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/drivers/printf.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/drivers/vga.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/drivers/video.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/fat/disk.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/fat/fat.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/fat/storage.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/fat/string.h
+src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/fat/vfs.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_64/pic.h
@@ -285,7 +388,7 @@ src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Generating ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Generating ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/pic.c -o /root/env/build-docker/src/ortos-objects/pic_c36957f9710b64a66ec41dffab5da3cb.o -I/root/env/include
 
@@ -300,6 +403,12 @@ src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/dri
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/drivers/printf.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/drivers/vga.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/drivers/video.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/fat/disk.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/fat/fat.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/fat/storage.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/fat/string.h
+src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/fat/vfs.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86_64/pic.h
@@ -308,7 +417,7 @@ src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Generating ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Generating ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/port.c -o /root/env/build-docker/src/ortos-objects/port_f1f7de2c218ee97ab63e170190a049ff.o -I/root/env/include
 
@@ -323,6 +432,12 @@ src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/d
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/drivers/printf.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/drivers/vga.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/drivers/video.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/fat/disk.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/fat/fat.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/fat/storage.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/fat/string.h
+src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/fat/vfs.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x86_64/pic.h
@@ -331,7 +446,7 @@ src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Generating ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Generating ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/printf.c -o /root/env/build-docker/src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o -I/root/env/include
 
@@ -346,6 +461,12 @@ src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/driv
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/drivers/printf.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/drivers/vga.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/drivers/video.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/fat/disk.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/fat/fat.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/fat/storage.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/fat/string.h
+src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/fat/vfs.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_64/pic.h
@@ -354,7 +475,7 @@ src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Generating ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Generating ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/ps2.c -o /root/env/build-docker/src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o -I/root/env/include
 
@@ -369,6 +490,12 @@ src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/driv
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/drivers/printf.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/drivers/vga.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/drivers/video.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/fat/disk.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/fat/fat.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/fat/storage.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/fat/string.h
+src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/fat/vfs.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_64/pic.h
@@ -377,7 +504,7 @@ src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Generating ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Generating ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/drivers/rtc.c -o /root/env/build-docker/src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o -I/root/env/include
 
@@ -392,6 +519,12 @@ src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/dr
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/drivers/printf.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/drivers/vga.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/drivers/video.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/fat/disk.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/fat/fat.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/fat/storage.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/fat/string.h
+src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/fat/vfs.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x86_64/pic.h
@@ -400,9 +533,38 @@ src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x8
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Generating ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Generating ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/userland/shell/shell.c -o /root/env/build-docker/src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o -I/root/env/include
+
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/src/fat/storage.c
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/core/bool.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/core/irq.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/core/memory.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/custom/font.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/custom/text.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/drivers/framebuffer.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/drivers/keyboard.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/drivers/printf.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/drivers/vga.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/drivers/video.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/fat/disk.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/fat/fat.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/fat/storage.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/fat/string.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/fat/vfs.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/gdt.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/idt.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/pic.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/port\ copy.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/port.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/ps2.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/rtc.h
+src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o: /root/env/include/x86_64/x86_64.h
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Generating ortos-objects/storage_92d77d26253572c4b08d638687822776.o"
+	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
+	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/fat/storage.c -o /root/env/build-docker/src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o -I/root/env/include
 
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/src/userland/shell/string.c
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/core/bool.h
@@ -415,6 +577,12 @@ src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/d
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/drivers/printf.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/drivers/vga.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/drivers/video.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/fat/disk.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/fat/fat.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/fat/storage.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/fat/string.h
+src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/fat/vfs.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x86_64/pic.h
@@ -423,7 +591,7 @@ src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Generating ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Generating ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/userland/shell/string.c -o /root/env/build-docker/src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o -I/root/env/include
 
@@ -438,6 +606,12 @@ src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/dri
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/drivers/printf.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/drivers/vga.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/drivers/video.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/fat/disk.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/fat/fat.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/fat/memdefs.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/fat/storage.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/fat/string.h
+src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/fat/vfs.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86_64/gdt.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86_64/idt.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86_64/pic.h
@@ -446,7 +620,7 @@ src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86_64/ps2.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86_64/rtc.h
 src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o: /root/env/include/x86_64/x86_64.h
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Generating ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Generating ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/ortos-objects
 	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -ffreestanding -m64 -fno-pie -fno-stack-protector -mno-red-zone -Wall -Wextra -Werror -c /root/env/src/custom/text.c -o /root/env/build-docker/src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o -I/root/env/include
 
@@ -459,6 +633,8 @@ ortos_kernel: src/ortos-objects/boot_main64_ba2483b78033103f456e72f07df4c49e.o
 ortos_kernel: src/ortos-objects/boot_main_860698b57555b2ca1a95238089798c43.o
 ortos_kernel: src/ortos-objects/boot_port_3bac6938651790e6ac23d012af104c5c.o
 ortos_kernel: src/ortos-objects/boot_x86_64_f0aae9baa25b0d0d76450da99fe80b18.o
+ortos_kernel: src/ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o
+ortos_kernel: src/ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o
 ortos_kernel: src/ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o
 ortos_kernel: src/ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o
 ortos_kernel: src/ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o
@@ -471,6 +647,7 @@ ortos_kernel: src/ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o
 ortos_kernel: src/ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o
 ortos_kernel: src/ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o
 ortos_kernel: src/ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o
+ortos_kernel: src/ortos-objects/storage_92d77d26253572c4b08d638687822776.o
 ortos_kernel: src/ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o
 ortos_kernel: src/ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o
 ortos_kernel: src/CMakeFiles/ortos_kernel.dir/build.make

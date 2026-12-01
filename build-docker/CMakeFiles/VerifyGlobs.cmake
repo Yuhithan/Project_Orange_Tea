@@ -12,7 +12,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
 endif()
 
-# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:100 (file)
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/apps/shell/shell.h")
 set(OLD_GLOB
   )
@@ -21,7 +21,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
 endif()
 
-# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:100 (file)
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/core/*.h")
 set(OLD_GLOB
   "/root/env/include/core/bool.h"
@@ -33,7 +33,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
 endif()
 
-# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:100 (file)
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/custom/font.h")
 set(OLD_GLOB
   "/root/env/include/custom/font.h"
@@ -43,7 +43,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
 endif()
 
-# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:100 (file)
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/custom/text.h")
 set(OLD_GLOB
   "/root/env/include/custom/text.h"
@@ -53,7 +53,7 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
 endif()
 
-# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:100 (file)
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/drivers/*.h")
 set(OLD_GLOB
   "/root/env/include/drivers/framebuffer.h"
@@ -67,7 +67,22 @@ if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
   file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
 endif()
 
-# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:100 (file)
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
+file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/fat/*.h")
+set(OLD_GLOB
+  "/root/env/include/fat/disk.h"
+  "/root/env/include/fat/fat.h"
+  "/root/env/include/fat/memdefs.h"
+  "/root/env/include/fat/storage.h"
+  "/root/env/include/fat/string.h"
+  "/root/env/include/fat/vfs.h"
+  )
+if(NOT "${NEW_GLOB}" STREQUAL "${OLD_GLOB}")
+  message("-- GLOB mismatch!")
+  file(TOUCH_NOCREATE "/root/env/build-docker/CMakeFiles/cmake.verify_globs")
+endif()
+
+# ORTOS_KERNEL_HEADERS at src/CMakeLists.txt:103 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/root/env/include/x86_64/*.h")
 set(OLD_GLOB
   "/root/env/include/x86_64/gdt.h"

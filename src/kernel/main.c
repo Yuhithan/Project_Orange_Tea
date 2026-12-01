@@ -8,6 +8,7 @@
 #include "x86_64/port.h"
 #include "custom/text.h"
 #include "drivers/framebuffer.h"
+#include "fat/storage.h"
 #include <stdbool.h>
 
 struct multiboot2_tag {
@@ -81,6 +82,9 @@ void kmain(uint64_t multiboot_magic,
         halt();
     }
     memory_init();
+    if (!storage_init()) {
+        printf_("Storage unavailable; continuing without FAT.\n");
+    }
     //keyboard_set_handler(handle_input);
     keyboard_init();
 

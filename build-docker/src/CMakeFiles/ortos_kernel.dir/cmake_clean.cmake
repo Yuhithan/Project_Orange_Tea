@@ -8,6 +8,8 @@ file(REMOVE_RECURSE
   "ortos-objects/boot_main_860698b57555b2ca1a95238089798c43.o"
   "ortos-objects/boot_port_3bac6938651790e6ac23d012af104c5c.o"
   "ortos-objects/boot_x86_64_f0aae9baa25b0d0d76450da99fe80b18.o"
+  "ortos-objects/disk_9ef6c64b1283adc8dabe61b95f2adb72.o"
+  "ortos-objects/fat_d3be68c53d1feda989daba98e2f045b9.o"
   "ortos-objects/framebuffer_43e6b8a0dba4d65707ac08abc584792d.o"
   "ortos-objects/idt_9da26d5e2d8c699a5a4ad73faa1772a1.o"
   "ortos-objects/irq_7355f64db8800d4e8a77d77a28c59321.o"
@@ -20,6 +22,7 @@ file(REMOVE_RECURSE
   "ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o"
   "ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o"
   "ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o"
+  "ortos-objects/storage_92d77d26253572c4b08d638687822776.o"
   "ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o"
   "ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o"
 )

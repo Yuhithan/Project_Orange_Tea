@@ -90,7 +90,7 @@ void kmain(uint64_t multiboot_magic,
         parse_framebuffer_tag(multiboot_info_addr);
         console_clear();
         printf_(GREEN "#####################################################\n" RESET);
-        printf_(GREEN "####           ORTOS             v3.4.7          ####\n" RESET);
+        printf_(GREEN "####           ORTOS             v3.4.8          ####\n" RESET);
         printf_(GREEN "#### Copyright (c) 2026 Yuhithan and DEV-TOOLS1. ####\n" RESET);
         printf_(GREEN "####                   MIT                       ####\n" RESET);
         printf_(GREEN "#####################################################\n" RESET);

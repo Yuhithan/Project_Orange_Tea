@@ -1,4 +1,5 @@
 extern idt_handler_keyboard
+extern user_fpu_state
 global idt_load
 
 idt_load:
@@ -26,7 +27,10 @@ idt_load:
 		push r14
 		push r15
 		
+		fxsave64 [rel user_fpu_state]
+		cld
 		call %1
+		fxrstor64 [rel user_fpu_state]
 		
 		; restore general-purpose registers
 		pop r15

@@ -4,12 +4,31 @@
 #include "core/memory.h"
 #include "x86_64/rtc.h"
 #include "drivers/keyboard.h"
+#include "x86_64/gdt.h"
 #include "userland/shell/shell.h"
 #include "x86_64/port.h"
 #include "custom/text.h"
 #include "drivers/framebuffer.h"
 #include "fat/storage.h"
 #include <stdbool.h>
+
+#ifdef ORTOS_ENABLE_MUSL_TESTS
+#include "exec/execute.h"
+#endif
+
+#ifdef ORTOS_ENABLE_MEMORY_TESTS
+int memory_phase1_test(void);
+#endif
+
+#ifdef ORTOS_ENABLE_MUSL_TESTS
+static void musl_test_log(const char *text)
+{
+    while (*text) {
+        char character = *text++;
+        __asm__ volatile ("outb %0, $0xE9" : : "a"(character));
+    }
+}
+#endif
 
 struct multiboot2_tag {
     uint32_t type;
@@ -70,21 +89,50 @@ void kmain(uint64_t multiboot_magic,
     {
         parse_framebuffer_tag(multiboot_info_addr);
         console_clear();
-        printf_(GREEN "###################################################\n" RESET);
-        printf_(GREEN "####           ORTOS             3.4.5         ####\n" RESET);
-        printf_(GREEN "####        Copyright (c) 2026 Yuhithan.       ####\n" RESET);
-        printf_(GREEN "####                   MIT                     ####\n" RESET);
-        printf_(GREEN "###################################################\n" RESET);
+        printf_(GREEN "#####################################################\n" RESET);
+        printf_(GREEN "####           ORTOS             v3.4.7          ####\n" RESET);
+        printf_(GREEN "#### Copyright (c) 2026 Yuhithan and DEV-TOOLS1. ####\n" RESET);
+        printf_(GREEN "####                   MIT                       ####\n" RESET);
+        printf_(GREEN "#####################################################\n" RESET);
     }
     else
     {
         printf_("ERROR: invalid multiboot2 information.\n");
         halt();
     }
-    memory_init();
-    if (!storage_init()) {
+    gdt_init();
+    if (!memory_init(multiboot_info_addr)) {
+        printf_("ERROR: Multiboot memory map unavailable.\n");
+        halt();
+    }
+#ifdef ORTOS_ENABLE_MEMORY_TESTS
+    if (!memory_phase1_test())
+        halt();
+#endif
+    bool storage_available = storage_init();
+    if (!storage_available) {
         printf_("Storage unavailable; continuing without FAT.\n");
     }
+#ifdef ORTOS_ENABLE_MUSL_TESTS
+    int musl_exit_status = -1;
+    if (!storage_available) {
+        musl_test_log("MUSL:STORAGE_FAIL\n");
+    } else {
+        musl_test_log("MUSL:EXEC_START\n");
+    }
+    int musl_exec_result = storage_available
+        ? elf_exec_file("/MUSL.ELF", &musl_exit_status)
+        : -1;
+    if (musl_exec_result == 0 && musl_exit_status == 0) {
+        musl_test_log("MUSL:PASS\n");
+    } else if (musl_exec_result != 0) {
+        musl_test_log("MUSL:EXEC_FAIL\n");
+    } else {
+        musl_test_log("MUSL:EXIT_FAIL\n");
+    }
+    for (;;)
+        __asm__ volatile ("cli; hlt");
+#endif
     //keyboard_set_handler(handle_input);
     keyboard_init();
 

@@ -1,0 +1,1 @@
+/usr/bin/cc CMakeFiles/ortos_sysroot_builder.dir/sysroot/sysroot.c.o -o ortos_sysroot_builder 

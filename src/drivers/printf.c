@@ -437,6 +437,9 @@ static inline void append_termination_via_gadget(output_gadget_t* gadget)
 static inline void putchar_wrapper(char c, void* unused)
 {
   (void) unused;
+#ifdef ORTOS_ENABLE_MUSL_TESTS
+  __asm__ volatile ("outb %0, $0xE9" : : "a"(c));
+#endif
   putchar_(c);
 }
 

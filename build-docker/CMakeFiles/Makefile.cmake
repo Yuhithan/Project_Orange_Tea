@@ -24,6 +24,10 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/usr/share/cmake-3.25/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
   "/usr/share/cmake-3.25/Modules/Compiler/GNU-C.cmake"
   "/usr/share/cmake-3.25/Modules/Compiler/GNU.cmake"
+  "/usr/share/cmake-3.25/Modules/FindPackageHandleStandardArgs.cmake"
+  "/usr/share/cmake-3.25/Modules/FindPackageMessage.cmake"
+  "/usr/share/cmake-3.25/Modules/FindPython/Support.cmake"
+  "/usr/share/cmake-3.25/Modules/FindPython3.cmake"
   "/usr/share/cmake-3.25/Modules/Platform/Linux-GNU-C.cmake"
   "/usr/share/cmake-3.25/Modules/Platform/Linux-GNU.cmake"
   "/usr/share/cmake-3.25/Modules/Platform/Linux.cmake"
@@ -45,6 +49,10 @@ set(CMAKE_MAKEFILE_PRODUCTS
 
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
+  "src/CMakeFiles/ortos_sysroot_builder.dir/DependInfo.cmake"
+  "src/CMakeFiles/ortos_sysroot.dir/DependInfo.cmake"
+  "src/CMakeFiles/ortos_musl.dir/DependInfo.cmake"
+  "src/CMakeFiles/ortos_musl_smoke.dir/DependInfo.cmake"
   "src/CMakeFiles/ortos_kernel.dir/DependInfo.cmake"
   "src/CMakeFiles/orangetea_iso.dir/DependInfo.cmake"
   "src/CMakeFiles/run_os.dir/DependInfo.cmake"

@@ -118,6 +118,62 @@ depend:
 .PHONY : depend
 
 # Convenience name for target.
+src/CMakeFiles/ortos_sysroot_builder.dir/rule:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_sysroot_builder.dir/rule
+.PHONY : src/CMakeFiles/ortos_sysroot_builder.dir/rule
+
+# Convenience name for target.
+ortos_sysroot_builder: src/CMakeFiles/ortos_sysroot_builder.dir/rule
+.PHONY : ortos_sysroot_builder
+
+# fast build rule for target.
+ortos_sysroot_builder/fast:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot_builder.dir/build.make src/CMakeFiles/ortos_sysroot_builder.dir/build
+.PHONY : ortos_sysroot_builder/fast
+
+# Convenience name for target.
+src/CMakeFiles/ortos_sysroot.dir/rule:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_sysroot.dir/rule
+.PHONY : src/CMakeFiles/ortos_sysroot.dir/rule
+
+# Convenience name for target.
+ortos_sysroot: src/CMakeFiles/ortos_sysroot.dir/rule
+.PHONY : ortos_sysroot
+
+# fast build rule for target.
+ortos_sysroot/fast:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot.dir/build.make src/CMakeFiles/ortos_sysroot.dir/build
+.PHONY : ortos_sysroot/fast
+
+# Convenience name for target.
+src/CMakeFiles/ortos_musl.dir/rule:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_musl.dir/rule
+.PHONY : src/CMakeFiles/ortos_musl.dir/rule
+
+# Convenience name for target.
+ortos_musl: src/CMakeFiles/ortos_musl.dir/rule
+.PHONY : ortos_musl
+
+# fast build rule for target.
+ortos_musl/fast:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_musl.dir/build.make src/CMakeFiles/ortos_musl.dir/build
+.PHONY : ortos_musl/fast
+
+# Convenience name for target.
+src/CMakeFiles/ortos_musl_smoke.dir/rule:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_musl_smoke.dir/rule
+.PHONY : src/CMakeFiles/ortos_musl_smoke.dir/rule
+
+# Convenience name for target.
+ortos_musl_smoke: src/CMakeFiles/ortos_musl_smoke.dir/rule
+.PHONY : ortos_musl_smoke
+
+# fast build rule for target.
+ortos_musl_smoke/fast:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_musl_smoke.dir/build.make src/CMakeFiles/ortos_musl_smoke.dir/build
+.PHONY : ortos_musl_smoke/fast
+
+# Convenience name for target.
 src/CMakeFiles/ortos_kernel.dir/rule:
 	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_kernel.dir/rule
 .PHONY : src/CMakeFiles/ortos_kernel.dir/rule
@@ -159,6 +215,30 @@ run_os/fast:
 	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/run_os.dir/build.make src/CMakeFiles/run_os.dir/build
 .PHONY : run_os/fast
 
+sysroot/sysroot.o: sysroot/sysroot.c.o
+.PHONY : sysroot/sysroot.o
+
+# target to build an object file
+sysroot/sysroot.c.o:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot_builder.dir/build.make src/CMakeFiles/ortos_sysroot_builder.dir/sysroot/sysroot.c.o
+.PHONY : sysroot/sysroot.c.o
+
+sysroot/sysroot.i: sysroot/sysroot.c.i
+.PHONY : sysroot/sysroot.i
+
+# target to preprocess a source file
+sysroot/sysroot.c.i:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot_builder.dir/build.make src/CMakeFiles/ortos_sysroot_builder.dir/sysroot/sysroot.c.i
+.PHONY : sysroot/sysroot.c.i
+
+sysroot/sysroot.s: sysroot/sysroot.c.s
+.PHONY : sysroot/sysroot.s
+
+# target to generate assembly for a file
+sysroot/sysroot.c.s:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot_builder.dir/build.make src/CMakeFiles/ortos_sysroot_builder.dir/sysroot/sysroot.c.s
+.PHONY : sysroot/sysroot.c.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -169,7 +249,14 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... orangetea_iso"
 	@echo "... ortos_kernel"
+	@echo "... ortos_musl"
+	@echo "... ortos_musl_smoke"
+	@echo "... ortos_sysroot"
 	@echo "... run_os"
+	@echo "... ortos_sysroot_builder"
+	@echo "... sysroot/sysroot.o"
+	@echo "... sysroot/sysroot.i"
+	@echo "... sysroot/sysroot.s"
 .PHONY : help
 
 

@@ -104,10 +104,15 @@ enable_paging:
 	mov eax, page_table_l4
 	mov cr3, eax
 
-	; enable PAE
+	; Enable PAE and the SSE state used by x86_64 kernel code.
 	mov eax, cr4
-	or eax, 1 << 5
+	or eax, (1 << 5) | (1 << 9) | (1 << 10)
 	mov cr4, eax
+
+	mov eax, cr0
+	and eax, ~(1 << 2) ; clear EM
+	or eax, (1 << 1) | (1 << 5) ; set MP and NE
+	mov cr0, eax
 
 	; enable long mode
 	mov ecx, 0xC0000080

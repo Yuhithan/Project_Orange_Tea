@@ -51,6 +51,17 @@ void framebuffer_set_pixel(uint32_t x, uint32_t y, uint32_t color)
     framebuffer_address[y * framebuffer_pitch_pixels + x] = color;
 }
 
+void framebuffer_clear_pixel(uint32_t x, uint32_t y, uint32_t color)
+{
+    if (framebuffer_address == NULL ||
+        x >= framebuffer_width_pixels ||
+        y >= framebuffer_height_pixels) {
+        return;
+    }
+
+    framebuffer_address[y * framebuffer_pitch_pixels + x] = color;
+}
+
 void framebuffer_clear(uint32_t color)
 {
     if (framebuffer_address == NULL) {
@@ -93,6 +104,37 @@ void framebuffer_draw_char(uint32_t x, uint32_t y,
                     }
                 }
             }
+        }
+    }
+}
+
+void framebuffer_clear_char(uint32_t x, uint32_t y,
+                          char character, uint32_t color,
+                          uint32_t scale)
+{
+    if (framebuffer_address == NULL || scale == 0 ||
+        x >= framebuffer_width_pixels ||
+        y >= framebuffer_height_pixels) {
+        return;
+    }
+
+    (void)character;
+
+    uint64_t cell_width = (uint64_t)8 * scale;
+    uint64_t cell_height = (uint64_t)16 * scale;
+    uint32_t visible_width = framebuffer_width_pixels - x;
+    uint32_t visible_height = framebuffer_height_pixels - y;
+
+    if (cell_width > visible_width) {
+        cell_width = visible_width;
+    }
+    if (cell_height > visible_height) {
+        cell_height = visible_height;
+    }
+
+    for (uint32_t row = 0; row < cell_height; row++) {
+        for (uint32_t column = 0; column < cell_width; column++) {
+            framebuffer_clear_pixel(x + column, y + row, color);
         }
     }
 }

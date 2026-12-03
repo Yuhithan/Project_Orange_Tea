@@ -32,19 +32,19 @@ RUN python3 -m venv /opt/font-tools && \
 ENV PATH="/opt/font-tools/bin:${PATH}"
 
 # Install Rust
-ENV RUSTUP_HOME=/root/.rustup
-ENV CARGO_HOME=/root/.cargo
-ENV PATH="/root/.cargo/bin:${PATH}"
+#ENV RUSTUP_HOME=/root/.rustup
+#ENV CARGO_HOME=/root/.cargo
+#ENV PATH="/root/.cargo/bin:${PATH}"
 
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
-    sh -s -- -y --profile minimal --default-toolchain stable
+#RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
+#    sh -s -- -y --profile minimal --default-toolchain stable
 
 # Install Rust components and target
-RUN rustup component add rust-src llvm-tools rustfmt clippy && \
-    rustup target add x86_64-unknown-none
+#RUN rustup component add rust-src llvm-tools rustfmt clippy && \
+#    rustup target add x86_64-unknown-none
 
 # Set default toolchain
-RUN rustup default stable
+#RUN rustup default stable
 
 # Environment directory
 VOLUME ["/root/env"]

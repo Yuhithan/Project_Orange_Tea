@@ -6,6 +6,7 @@
 
 #define IDT_IRQ0_TIMER 0x20
 #define IDT_IRQ1_KEYBOARD 0x21
+#define IDT_SYSCALL 0x80
 
 #define IDT_GATE_PRESENT (1 << 7)
 #define IDT_GATE_DPL0 (0b00 << 5)
@@ -46,6 +47,7 @@ extern void isr20(void); extern void isr21(void); extern void isr22(void); exter
 extern void isr24(void); extern void isr25(void); extern void isr26(void); extern void isr27(void);
 extern void isr28(void); extern void isr29(void); extern void isr30(void); extern void isr31(void);
 extern void idt_handler_keyboard_wrapped(void);
+extern void x86_64_user_syscall_entry(void);
 
 void idt_set_entry(uint8_t vector, uint64_t isr_addr, uint16_t selector, uint8_t type) {
 	idt[vector] = (struct IdtEntry) {
@@ -87,6 +89,9 @@ void idt_init() {
 
 	idt_set_entry(IDT_IRQ1_KEYBOARD, (uint64_t)(uintptr_t)idt_handler_keyboard_wrapped,
 		GDT_SELECTOR_CS_KERNEL, IDT_ENTRY_TYPE_INTERRUPT);
+	idt_set_entry(IDT_SYSCALL, (uint64_t)(uintptr_t)x86_64_user_syscall_entry,
+		GDT_SELECTOR_CS_KERNEL,
+		IDT_GATE_PRESENT | IDT_GATE_DPL3 | IDT_GATE_TYPE_INTERRUPT);
 
 	idt_load(&idt_ptr);
 

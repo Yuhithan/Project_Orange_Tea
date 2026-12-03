@@ -9,6 +9,7 @@ PHDRS
 SECTIONS
 {
 	. = 1M;
+	__kernel_start = .;
 
 	.boot ALIGN(8) :
 	{
@@ -27,6 +28,7 @@ SECTIONS
 		*(.bss .bss.*)
 		*(COMMON)
 	} :data
+	__kernel_end = .;
 
 	/DISCARD/ :
 	{

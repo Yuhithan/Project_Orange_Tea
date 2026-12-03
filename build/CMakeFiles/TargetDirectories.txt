@@ -1,0 +1,5 @@
+/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/CMakeFiles/edit_cache.dir
+/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/CMakeFiles/rebuild_cache.dir
+/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/src/CMakeFiles/ortos_kernel.dir
+/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/src/CMakeFiles/edit_cache.dir
+/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/src/CMakeFiles/rebuild_cache.dir

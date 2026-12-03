@@ -27,8 +27,9 @@ starts the shell.
 `./start.sh OSrun` attaches `storage.img` as the primary IDE master. QEMU uses
 a temporary snapshot, so runtime writes do not alter the saved image.
 `./start.sh OSdisk` builds a runtime sysroot under `build-docker/src/sysroot`,
-stages files from `storage/` into it, and creates a FAT image sized for its
-contents. The OS mounts FAT12/FAT16 volumes and supports short 8.3 filenames
+stages files from `storage/` into it, places the kernel at `boot/kernel.bin`,
+and creates a FAT image sized for its contents. The OS mounts FAT12/FAT16
+volumes and supports short 8.3 filenames
 through the shell commands `ls [path]` and `cat <file>`. The OS filesystem API
 is read-only and does not support long filenames. The shell lists the root
 directory at startup; use `cat README.TXT` (or another listed name) to display

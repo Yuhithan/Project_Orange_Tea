@@ -60,7 +60,7 @@ int main(int argc, char **argv)
         "usr/bin",
         "usr/include",
         "usr/lib",
-        "usr/local",
+        "usr/local/read.txt",
         "var",
         "var/log"
     };

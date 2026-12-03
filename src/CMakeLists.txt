@@ -50,6 +50,7 @@ option(ORTOS_ENABLE_MUSL_TESTS "Run the musl smoke ELF during boot" OFF)
 set(ORTOS_MUSL_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/musl-build")
 set(ORTOS_MUSL_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/ortos-sysroot")
 set(ORTOS_RUNTIME_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/sysroot")
+set(ORTOS_KERNEL_BIN "${CMAKE_CURRENT_BINARY_DIR}/../kernel.bin")
 set(ORTOS_MUSL_AR "ar" CACHE STRING "Archive tool used to build musl")
 set(ORTOS_MUSL_RANLIB "ranlib" CACHE STRING "Ranlib tool used to build musl")
 
@@ -65,6 +66,14 @@ add_custom_target(ortos_sysroot
     COMMAND "${CMAKE_COMMAND}" -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/../storage"
             "${ORTOS_RUNTIME_SYSROOT}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "${ORTOS_RUNTIME_SYSROOT}/boot"
+    COMMAND "${CMAKE_COMMAND}" -E copy
+            "${ORTOS_KERNEL_BIN}"
+            "${ORTOS_RUNTIME_SYSROOT}/boot/kernel.bin"
+    COMMAND "${CMAKE_COMMAND}" -E copy
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
+            "${ORTOS_RUNTIME_SYSROOT}/usr/lib/libc.a"
     DEPENDS ortos_sysroot_builder
     COMMENT "Creating ORTos runtime sysroot"
     VERBATIM
@@ -335,8 +344,6 @@ endforeach()
 # Kernel binary
 # ============================================================================
 
-set(ORTOS_KERNEL_BIN "${CMAKE_CURRENT_BINARY_DIR}/../kernel.bin")
-
 add_custom_command(
     OUTPUT "${ORTOS_KERNEL_BIN}"
 
@@ -359,6 +366,7 @@ add_custom_target(
     ortos_kernel ALL
     DEPENDS "${ORTOS_KERNEL_BIN}"
 )
+add_dependencies(ortos_sysroot ortos_kernel ortos_musl)
 
 # ============================================================================
 # Bootable ISO

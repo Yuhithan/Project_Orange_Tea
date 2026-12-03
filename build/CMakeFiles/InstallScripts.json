@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/cmake_install.cmake",
+		"/Users/sivanujasegar/yuhi/OS/Project_Orange_Tea/build/src/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

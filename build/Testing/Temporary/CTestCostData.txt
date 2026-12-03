@@ -1,0 +1,14 @@
+storage_path_test 18 0.000159352
+desktop_storage_test 17 0.000161652
+storage_persistence_test 18 0.000183866
+ora_format_test 16 0.000143503
+updater_test 16 0.000158146
+terminal_input_buffer_test 16 0.000119536
+core_subsystem_test 17 0.000129779
+network_stack_test 16 0.000129052
+ethernet_test 16 0.000118081
+browser_test 0 0
+window_drag_test 3 0.00107607
+bmp_test 10 0.00029445
+fat32_test 2 0.00235138
+---

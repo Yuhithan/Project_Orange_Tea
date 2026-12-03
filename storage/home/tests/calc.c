@@ -3,22 +3,23 @@
 //calc --- 0.1  Copyright (c) Yuhithan 2026
 
 int main() {
+    
   char op;
   double first, second;
-  printf("calc>");
+  printf("calc> ");
   scanf("%lf" "%c" "%lf", &first, &op, &second);
 switch (op) {
     case '+':
-        printf("%.1lf", first + second);
+        printf("%.1lf + %.1lf = %.1lf", first, second, first + second);
       break;
     case '-':
-      printf("%.1lf", first - second);
+      printf("%.1lf - %.1lf = %.1lf", first, second, first - second);
       break;
     case '*':
-      printf("%.1lf", first * second);
+      printf("%.1lf  %.1lf = %.1lf", first, second, first * second);
       break;
     case '/':
-      printf("%.1lf ", first / second);
+      printf("%.1lf / %.1lf = %.1lf", first, second, first / second);
       break;
     // operator doesn't match any case constant
     default:
@@ -26,4 +27,5 @@ switch (op) {
   }
 
   return 0;
+
 }

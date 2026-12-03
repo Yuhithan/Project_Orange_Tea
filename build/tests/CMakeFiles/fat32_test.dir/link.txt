@@ -1,0 +1,1 @@
+/usr/bin/cc  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/fat32_test.dir/fat32_test.c.o -o fat32_test  libortos_storage.a

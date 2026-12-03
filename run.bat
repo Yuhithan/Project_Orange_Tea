@@ -1,0 +1,1 @@
+qemu-system-x86_64 -m 4G -snapshot -boot order=d -drive file=storage.img,format=raw,if=ide,index=0 -cdrom OrangeteaOS.iso -vga std -d int,cpu_reset,guest_errors -D qemu.log

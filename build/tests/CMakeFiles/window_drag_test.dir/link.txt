@@ -1,0 +1,1 @@
+/usr/bin/cc  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/window_drag_test.dir/window_drag_test.c.o CMakeFiles/window_drag_test.dir/__/src/ui/core/ORgui.c.o -o window_drag_test

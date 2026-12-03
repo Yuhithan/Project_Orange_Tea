@@ -1,0 +1,1 @@
+/usr/bin/cc  -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/ortos_update_cli.dir/__/tools/ortos_update.c.o -o ortos_update_cli  libortos_update.a

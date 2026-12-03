@@ -127,6 +127,8 @@ src/CMakeFiles/ortos_sysroot_builder.dir/clean:
 
 # All Build rule for target.
 src/CMakeFiles/ortos_sysroot.dir/all: src/CMakeFiles/ortos_sysroot_builder.dir/all
+src/CMakeFiles/ortos_sysroot.dir/all: src/CMakeFiles/ortos_musl.dir/all
+src/CMakeFiles/ortos_sysroot.dir/all: src/CMakeFiles/ortos_kernel.dir/all
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot.dir/build.make src/CMakeFiles/ortos_sysroot.dir/depend
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot.dir/build.make src/CMakeFiles/ortos_sysroot.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=36 "Built target ortos_sysroot"
@@ -134,7 +136,7 @@ src/CMakeFiles/ortos_sysroot.dir/all: src/CMakeFiles/ortos_sysroot_builder.dir/a
 
 # Build rule for subdir invocation for target.
 src/CMakeFiles/ortos_sysroot.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /root/env/build-docker/CMakeFiles 3
+	$(CMAKE_COMMAND) -E cmake_progress_start /root/env/build-docker/CMakeFiles 36
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_sysroot.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /root/env/build-docker/CMakeFiles 0
 .PHONY : src/CMakeFiles/ortos_sysroot.dir/rule

@@ -102,7 +102,7 @@ toolsbuild() {
 }
 
 OSrun() {
-    OSdisk
+    #OSdisk
     qemu-system-x86_64 -m 4G -snapshot -boot order=d \
         -drive file=storage.img,format=raw,if=ide,index=0 \
         -cdrom build-docker/OrangeteaOS.iso \

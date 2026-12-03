@@ -1,5 +1,9 @@
 /root/env/build-docker/CMakeFiles/edit_cache.dir
 /root/env/build-docker/CMakeFiles/rebuild_cache.dir
+/root/env/build-docker/src/CMakeFiles/ortos_sysroot_builder.dir
+/root/env/build-docker/src/CMakeFiles/ortos_sysroot.dir
+/root/env/build-docker/src/CMakeFiles/ortos_musl.dir
+/root/env/build-docker/src/CMakeFiles/ortos_musl_smoke.dir
 /root/env/build-docker/src/CMakeFiles/ortos_kernel.dir
 /root/env/build-docker/src/CMakeFiles/orangetea_iso.dir
 /root/env/build-docker/src/CMakeFiles/run_os.dir

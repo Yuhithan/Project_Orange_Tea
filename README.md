@@ -25,14 +25,26 @@ starts the shell.
 ## FAT read-only storage
 
 `./start.sh OSrun` attaches `storage.img` as the primary IDE master. QEMU uses
-a temporary snapshot, so runtime writes do not alter the saved image. On first
-run, the script creates a 1.44 MB FAT12 image and copies files from `storage/`
-into it. The OS mounts FAT12/FAT16 volumes and supports short 8.3 filenames
+a temporary snapshot, so runtime writes do not alter the saved image.
+`./start.sh OSdisk` builds a runtime sysroot under `build-docker/src/sysroot`,
+stages files from `storage/` into it, and creates a FAT image sized for its
+contents. The OS mounts FAT12/FAT16 volumes and supports short 8.3 filenames
 through the shell commands `ls [path]` and `cat <file>`. The OS filesystem API
-is read-only and does not support long filenames.
+is read-only and does not support long filenames. The shell lists the root
+directory at startup; use `cat README.TXT` (or another listed name) to display
+a file's contents.
 
-Run `./start.sh OSdisk` to create or update the image without launching QEMU.
-Add files to `storage/` before running this command or `OSrun`.
+## ELF executables
+
+Use `exec <file.exe>` to load and run a static ELF64 little-endian x86_64
+executable from FAT storage. The `.exe` suffix is only a filename; PE files,
+dynamic linking, interpreters, and TLS segments are not supported. The early
+kernel page pool limits executable and process memory.
+
+User programs enter at the ELF entry point with an empty argument and
+environment list. Include `exec/syscall.h` for `ortos_exit(status)` and
+`ortos_write(fd, buffer, length)`; file descriptors 1 and 2 write to the
+console.
 
 ## NTFS assembly driver
 

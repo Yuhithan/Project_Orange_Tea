@@ -1,8 +1,10 @@
 #include "userland/shell/shell.h"
 #include "custom/text.h"
 #include "drivers/printf.h"
+#include "exec/execute.h"
 #include "fat/fat.h"
 #include "fat/storage.h"
+#include "userland/shell/batch.h"
 
 #include <stdint.h>
 
@@ -144,6 +146,8 @@ static void shell_handle_keyboard(struct KeyboardEvent event)
 void shell_loop(void)
 {
     keyboard_set_handler(shell_handle_keyboard);
+    printf_("Files on storage:\n");
+    shell_list_directory("/");
     printf_(BLUE SHELL_PROMPT RESET);
 
     for (;;) {
@@ -160,6 +164,9 @@ void shell_loop(void)
                 printf_("hello\n");
                 printf_("ls [path]\n");
                 printf_("cat <file>\n");
+                printf_("edit <file>\n");
+                printf_("run <file>\n");
+                printf_("exec <file.exe>\n");
                 printf_("===============\n");
             }
             else if (shell_command_equals(command, "fastfetch")) {
@@ -241,6 +248,17 @@ void shell_loop(void)
             /*else if (shell_command_equals(command, "readDisk")) {
                 readDisk();
             }*/
+            else if (shell_command_argument(command, "edit ") != 0) {
+                const char *path = shell_command_argument(command, "edit ");
+                while (*path == ' ') {
+                    path++;
+                }
+                if (*path == '\0') {
+                    printf_("Usage: edit <file>\n");
+                } else {
+                    shell_print_file(path);
+                }
+            }
             else if (shell_command_equals(command, "asmexe")) {
                 printf_(GREEN "to use Assembly x86_64 sysntax to execute" RESET NEWLINE);
                 printf_(RED "Can break computer if wrong syntax executed" RESET NEWLINE);
@@ -249,9 +267,36 @@ void shell_loop(void)
                 /*__asm__ volatile ("just wan to see");*/
                 printf_(YELLOW"not supported yet" RESET NEWLINE);
             }
+            else if (shell_command_equals(command, "exec")) {
+                printf_("Usage: exec <file.exe>\n");
+            }
+            else if (shell_command_argument(command, "exec ") != 0) {
+                const char *path = shell_command_argument(command, "exec ");
+                while (*path == ' ')
+                    path++;
+
+                if (*path == '\0') {
+                    printf_("Usage: exec <file.exe>\n");
+                } else {
+                    int exit_status;
+                    if (elf_exec_file(path, &exit_status) == 0)
+                        printf_("Program exited with status %d.\n", exit_status);
+                }
+            }
             /*else if (shell_command_equals(command, "Dump")) {
                 hexDump();
             }*/
+           else if (shell_command_argument(command, "run ") != 0) {
+                const char *path = shell_command_argument(command, "run ");
+
+                    while (*path == ' ')
+                        path++;
+
+                    if (*path == '\0')
+                        printf_("Usage: run <file>\n");
+                    else
+                        run_batch(path);
+            }
             else if (shell_command_equals(command, "panic")) {
                 cli();
             }

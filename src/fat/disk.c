@@ -70,11 +70,6 @@ static bool ata_read_sector(uint32_t lba, uint8_t *buffer)
     }
 
     port_outb(ATA_PRIMARY_CONTROL, 0x02);
-
-    if (!ata_wait_not_busy()) {
-        return false;
-    }
-
     port_outb(ATA_DRIVE, (uint8_t)(0xE0 | ((lba >> 24) & 0x0F)));
     ata_delay_400ns();
 

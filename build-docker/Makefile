@@ -118,6 +118,58 @@ depend:
 .PHONY : depend
 
 #=============================================================================
+# Target rules for targets named ortos_sysroot_builder
+
+# Build rule for target.
+ortos_sysroot_builder: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ortos_sysroot_builder
+.PHONY : ortos_sysroot_builder
+
+# fast build rule for target.
+ortos_sysroot_builder/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot_builder.dir/build.make src/CMakeFiles/ortos_sysroot_builder.dir/build
+.PHONY : ortos_sysroot_builder/fast
+
+#=============================================================================
+# Target rules for targets named ortos_sysroot
+
+# Build rule for target.
+ortos_sysroot: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ortos_sysroot
+.PHONY : ortos_sysroot
+
+# fast build rule for target.
+ortos_sysroot/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_sysroot.dir/build.make src/CMakeFiles/ortos_sysroot.dir/build
+.PHONY : ortos_sysroot/fast
+
+#=============================================================================
+# Target rules for targets named ortos_musl
+
+# Build rule for target.
+ortos_musl: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ortos_musl
+.PHONY : ortos_musl
+
+# fast build rule for target.
+ortos_musl/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_musl.dir/build.make src/CMakeFiles/ortos_musl.dir/build
+.PHONY : ortos_musl/fast
+
+#=============================================================================
+# Target rules for targets named ortos_musl_smoke
+
+# Build rule for target.
+ortos_musl_smoke: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ortos_musl_smoke
+.PHONY : ortos_musl_smoke
+
+# fast build rule for target.
+ortos_musl_smoke/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_musl_smoke.dir/build.make src/CMakeFiles/ortos_musl_smoke.dir/build
+.PHONY : ortos_musl_smoke/fast
+
+#=============================================================================
 # Target rules for targets named ortos_kernel
 
 # Build rule for target.
@@ -166,7 +218,11 @@ help:
 	@echo "... rebuild_cache"
 	@echo "... orangetea_iso"
 	@echo "... ortos_kernel"
+	@echo "... ortos_musl"
+	@echo "... ortos_musl_smoke"
+	@echo "... ortos_sysroot"
 	@echo "... run_os"
+	@echo "... ortos_sysroot_builder"
 .PHONY : help
 
 

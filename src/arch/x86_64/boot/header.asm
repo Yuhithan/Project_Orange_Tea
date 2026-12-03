@@ -60,6 +60,13 @@ header_start:
     ; Checksum
     dd 0x100000000 - (0xe85250d6 + 0 + (header_end - header_start))
 
+    ; Require the Multiboot2 memory map tag.
+    align 8
+    dw 1
+    dw 0
+    dd 12
+    dd 6
+
     ; Request a 1280x720, 32-bit linear framebuffer.
     align 8
     dw 5

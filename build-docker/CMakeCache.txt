@@ -198,8 +198,23 @@ ORTOS_ASSEMBLER:FILEPATH=/usr/bin/nasm
 //Path to a program.
 ORTOS_C_COMPILER:FILEPATH=/usr/local/bin/x86_64-elf-gcc
 
+//Run Phase 1 memory tests during boot
+ORTOS_ENABLE_MEMORY_TESTS:BOOL=OFF
+
+//Run the musl smoke ELF during boot
+ORTOS_ENABLE_MUSL_TESTS:BOOL=OFF
+
 //Path to a program.
 ORTOS_LINKER:FILEPATH=/usr/local/bin/x86_64-elf-ld
+
+//Path to a program.
+ORTOS_MAKE_EXECUTABLE:FILEPATH=/usr/bin/gmake
+
+//Archive tool used to build musl
+ORTOS_MUSL_AR:STRING=ar
+
+//Ranlib tool used to build musl
+ORTOS_MUSL_RANLIB:STRING=ranlib
 
 //Value Computed by CMake
 ORTos_BINARY_DIR:STATIC=/root/env/build-docker
@@ -342,6 +357,21 @@ CMAKE_STRIP-ADVANCED:INTERNAL=1
 CMAKE_UNAME:INTERNAL=/usr/bin/uname
 //ADVANCED property for variable: CMAKE_VERBOSE_MAKEFILE
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
+//Details about finding Python3
+FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[/usr/bin/python3][cfound components: Interpreter ][v3.11.2()]
 //linker supports push/pop state
 _CMAKE_LINKER_PUSHPOP_STATE_SUPPORTED:INTERNAL=TRUE
+//Compiler reason failure
+_Python3_Compiler_REASON_FAILURE:INTERNAL=
+//Development reason failure
+_Python3_Development_REASON_FAILURE:INTERNAL=
+//Path to a program.
+_Python3_EXECUTABLE:INTERNAL=/usr/bin/python3
+//Python3 Properties
+_Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;11;2;64;;cpython-311-x86_64-linux-gnu;/usr/lib/python3.11;/usr/lib/python3.11;/usr/lib/python3/dist-packages;/usr/lib/python3/dist-packages
+_Python3_INTERPRETER_SIGNATURE:INTERNAL=4c8bfa8951e99fa32e4000a94f8c04a2
+//Interpreter reason failure
+_Python3_Interpreter_REASON_FAILURE:INTERNAL=
+//NumPy reason failure
+_Python3_NumPy_REASON_FAILURE:INTERNAL=
 

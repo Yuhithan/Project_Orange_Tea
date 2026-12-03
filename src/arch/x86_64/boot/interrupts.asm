@@ -42,6 +42,9 @@ isr_common:
     PUSH_REGS
     mov rdi, [rsp + 120]
     mov rsi, [rsp + 128]
+    mov rdx, [rsp + 144]
+    and edx, 3
+    cld
     call irq_exception
     POP_REGS
     add rsp, 16

@@ -307,7 +307,7 @@ void putchar_(char character)
         if (console_column > 0) {
             console_column--;
             if (framebuffer_is_ready()) {
-                framebuffer_draw_char(
+                framebuffer_clear_char(
                     console_column * 8,
                     console_row * 16,
                     ' ',

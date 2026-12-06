@@ -21,6 +21,8 @@ SYSCALLS = {
     "set_thread_area": 0x1009,
     "exit_group": 0x100A,
     "set_tid_address": 0x100B,
+    "readv": 0x100C,
+    "writev": 0x100D,
 }
 
 SYSCALL_DEFINE = re.compile(

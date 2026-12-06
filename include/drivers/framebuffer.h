@@ -15,6 +15,8 @@ void framebuffer_clear_pixel(uint32_t x, uint32_t y, uint32_t color);
 void framebuffer_draw_char(uint32_t x, uint32_t y,
                           char character, uint32_t color,
                           uint32_t scale);
+void framebuffer_color(uint32_t color);
+
 void framebuffer_clear_char(uint32_t x, uint32_t y,
                           char character, uint32_t color,
                           uint32_t scale);
@@ -22,3 +24,4 @@ void framebuffer_scroll(uint32_t rows);
 
 uint32_t framebuffer_width(void);
 uint32_t framebuffer_height(void);
+extern uint32_t framebuffer_foreground;

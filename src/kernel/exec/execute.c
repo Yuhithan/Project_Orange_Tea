@@ -9,11 +9,13 @@
 #include "exec/syscall.h"
 #include "fat/fat.h"
 #include "fat/storage.h"
+#include "custom/text.h"
 #include "x86_64/gdt.h"
 
 #define EXEC_DYN_LOAD_BIAS UINT64_C(0x40000000)
 #define EXEC_MAX_WRITE_SIZE 65536u
 #define EXEC_MAX_FD_COUNT 10u
+#define EXEC_MAX_IOV_COUNT 16u
 #define EXEC_MAX_PATH_SIZE 256u
 
 #define EXEC_EAGAIN 11
@@ -27,6 +29,26 @@
 #define EXEC_ENOSYS 38
 #define EXEC_ENOMEM 12
 #define EXEC_EROFS 30
+
+#define DIET_NR_READ 0
+#define DIET_NR_WRITE 1
+#define DIET_NR_OPEN 2
+#define DIET_NR_CLOSE 3
+#define DIET_NR_POLL 7
+#define DIET_NR_MMAP 9
+#define DIET_NR_MUNMAP 11
+#define DIET_NR_BRK 12
+#define DIET_NR_GETPID 39
+#define DIET_NR_EXIT 60
+#define DIET_NR_ARCH_PRCTL 158
+#define DIET_NR_SET_TID_ADDRESS 218
+#define DIET_NR_EXIT_GROUP 231
+#define DIET_NR_OPENAT 257
+
+#define DIET_AT_FDCWD (-100)
+#define DIET_ARCH_SET_FS UINT64_C(0x1002)
+#define DIET_ARCH_GET_FS UINT64_C(0x1003)
+#define DIET_FS_BASE_MSR UINT32_C(0xC0000100)
 
 #define EXEC_AT_NULL 0
 #define EXEC_AT_PHDR 3
@@ -49,6 +71,11 @@ static ElfAddressSpace *running_address_space;
 static FAT_File *open_files[EXEC_MAX_FD_COUNT];
 static uint8_t standard_descriptors[3];
 static uint64_t thread_exit_address;
+
+struct ExecIovec {
+    uint64_t base;
+    uint64_t length;
+};
 
 extern int x86_64_user_enter(
     uint64_t entry_point,
@@ -246,8 +273,25 @@ static uint64_t syscall_read(
         return (uint64_t)-EXEC_EINVAL;
     if (length == 0)
         return 0;
-    if (descriptor == 0)
-        return (uint64_t)-EXEC_ENOSYS;
+    if (descriptor == 0) {
+        uint8_t input[128];
+        size_t count = 0;
+        size_t limit = length < sizeof(input) ? (size_t)length : sizeof(input);
+
+        while (count < limit) {
+            int character = getchar();
+            input[count++] = (uint8_t)character;
+            if (character == '\n')
+                break;
+        }
+        if (!elf_address_space_copy_to(
+                running_address_space,
+                user_buffer,
+                input,
+                count))
+            return (uint64_t)-EXEC_EFAULT;
+        return count;
+    }
 
     FAT_File *file = file_for_descriptor(descriptor);
     if (!file)
@@ -317,6 +361,93 @@ static uint64_t syscall_write(
         written += chunk;
     }
     return written;
+}
+
+static int copy_user_iovec(
+    uint64_t user_iovecs,
+    size_t index,
+    struct ExecIovec *iovec
+)
+{
+    uint64_t offset = index * sizeof(*iovec);
+    if (user_iovecs > UINT64_MAX - offset)
+        return 0;
+    return elf_address_space_copy_from_user(
+        running_address_space,
+        iovec,
+        user_iovecs + offset,
+        sizeof(*iovec)
+    );
+}
+
+static uint64_t syscall_readv(
+    int descriptor,
+    uint64_t user_iovecs,
+    int iovec_count
+)
+{
+    if (!descriptor_is_open(descriptor))
+        return (uint64_t)-EXEC_EBADF;
+    if (iovec_count < 0 || iovec_count > (int)EXEC_MAX_IOV_COUNT)
+        return (uint64_t)-EXEC_EINVAL;
+
+    size_t total = 0;
+    for (int i = 0; i < iovec_count; i++) {
+        struct ExecIovec iovec;
+        if (!copy_user_iovec(user_iovecs, (size_t)i, &iovec))
+            return total != 0 ? total : (uint64_t)-EXEC_EFAULT;
+        if (iovec.length > EXEC_MAX_WRITE_SIZE - total)
+            return total != 0 ? total : (uint64_t)-EXEC_EINVAL;
+        if (iovec.length == 0)
+            continue;
+
+        uint64_t count = syscall_read(
+            descriptor,
+            iovec.base,
+            iovec.length
+        );
+        if ((int64_t)count < 0)
+            return total != 0 ? total : count;
+        total += (size_t)count;
+        if (count < iovec.length)
+            break;
+    }
+    return total;
+}
+
+static uint64_t syscall_writev(
+    int descriptor,
+    uint64_t user_iovecs,
+    int iovec_count
+)
+{
+    if (!descriptor_is_open(descriptor))
+        return (uint64_t)-EXEC_EBADF;
+    if (iovec_count < 0 || iovec_count > (int)EXEC_MAX_IOV_COUNT)
+        return (uint64_t)-EXEC_EINVAL;
+
+    size_t total = 0;
+    for (int i = 0; i < iovec_count; i++) {
+        struct ExecIovec iovec;
+        if (!copy_user_iovec(user_iovecs, (size_t)i, &iovec))
+            return total != 0 ? total : (uint64_t)-EXEC_EFAULT;
+        if (iovec.length > EXEC_MAX_WRITE_SIZE - total)
+            return total != 0 ? total : (uint64_t)-EXEC_EINVAL;
+        if (iovec.length == 0)
+            continue;
+
+        uint64_t count = syscall_write(
+            descriptor,
+            iovec.base,
+            iovec.length
+        );
+        if ((int64_t)count < 0)
+            return total != 0 ? total : count;
+        total += (size_t)count;
+        if (count < iovec.length)
+            break;
+    }
+    return total;
 }
 
 static uint64_t syscall_mmap(
@@ -424,16 +555,35 @@ static int set_user_fs_base(uint64_t address)
             sizeof(value)))
         return 0;
 
-    uint32_t msr = UINT32_C(0xC0000100);
     __asm__ volatile (
         "wrmsr"
         :
-        : "c"(msr),
+        : "c"(DIET_FS_BASE_MSR),
           "a"((uint32_t)address),
           "d"((uint32_t)(address >> 32))
         : "memory"
     );
     return 1;
+}
+
+static uint64_t get_user_fs_base(uint64_t user_address)
+{
+    uint32_t low;
+    uint32_t high;
+    __asm__ volatile (
+        "rdmsr"
+        : "=a"(low), "=d"(high)
+        : "c"(DIET_FS_BASE_MSR)
+    );
+
+    uint64_t address = ((uint64_t)high << 32) | low;
+    if (!elf_address_space_copy_to(
+            running_address_space,
+            user_address,
+            &address,
+            sizeof(address)))
+        return (uint64_t)-EXEC_EFAULT;
+    return 0;
 }
 
 static int set_thread_exit_address(uint64_t address)
@@ -627,6 +777,18 @@ uint64_t elf_exec_syscall_dispatch(
             argument1,
             argument2
         );
+    if (number == ORTOS_SYSCALL_READV)
+        return syscall_readv(
+            (int)argument0,
+            argument1,
+            (int)argument2
+        );
+    if (number == ORTOS_SYSCALL_WRITEV)
+        return syscall_writev(
+            (int)argument0,
+            argument1,
+            (int)argument2
+        );
     if (number == ORTOS_SYSCALL_OPENAT)
         return syscall_openat(
             (int)argument0,
@@ -693,6 +855,81 @@ uint64_t elf_exec_syscall_dispatch(
         return (uint64_t)-EXEC_ENOSYS;
 
     return (uint64_t)-EXEC_ENOSYS;
+}
+
+uint64_t elf_exec_diet_syscall_dispatch(
+    uint64_t number,
+    uint64_t argument0,
+    uint64_t argument1,
+    uint64_t argument2,
+    uint64_t argument3,
+    uint64_t argument4,
+    uint64_t argument5
+)
+{
+    if (!running_address_space)
+        return (uint64_t)-EXEC_ENOSYS;
+
+    if (number == DIET_NR_ARCH_PRCTL) {
+        if (argument0 == DIET_ARCH_SET_FS) {
+            uint64_t result = elf_exec_syscall_dispatch(
+                ORTOS_SYSCALL_SET_FS,
+                argument1,
+                0,
+                0,
+                0,
+                0,
+                0
+            );
+            return result == 1 ? 0 : result;
+        }
+        if (argument0 == DIET_ARCH_GET_FS)
+            return get_user_fs_base(argument1);
+        return (uint64_t)-EXEC_EINVAL;
+    }
+
+    if (number == DIET_NR_OPEN) {
+        argument2 = argument1;
+        argument1 = argument0;
+        argument0 = (uint64_t)(int64_t)DIET_AT_FDCWD;
+        number = ORTOS_SYSCALL_OPENAT;
+    } else if (number == DIET_NR_OPENAT) {
+        number = ORTOS_SYSCALL_OPENAT;
+    } else if (number == DIET_NR_READ) {
+        number = ORTOS_SYSCALL_READ;
+    } else if (number == DIET_NR_WRITE) {
+        number = ORTOS_SYSCALL_WRITE;
+    } else if (number == DIET_NR_CLOSE) {
+        number = ORTOS_SYSCALL_CLOSE;
+    } else if (number == DIET_NR_POLL) {
+        number = ORTOS_SYSCALL_POLL;
+    } else if (number == DIET_NR_MMAP) {
+        number = ORTOS_SYSCALL_MMAP;
+    } else if (number == DIET_NR_MUNMAP) {
+        number = ORTOS_SYSCALL_MUNMAP;
+    } else if (number == DIET_NR_BRK) {
+        number = ORTOS_SYSCALL_BRK;
+    } else if (number == DIET_NR_GETPID) {
+        number = ORTOS_SYSCALL_GETPID;
+    } else if (number == DIET_NR_EXIT) {
+        number = ORTOS_SYSCALL_EXIT;
+    } else if (number == DIET_NR_EXIT_GROUP) {
+        number = ORTOS_SYSCALL_EXIT_GROUP;
+    } else if (number == DIET_NR_SET_TID_ADDRESS) {
+        number = ORTOS_SYSCALL_SET_TID_ADDRESS;
+    } else {
+        return (uint64_t)-EXEC_ENOSYS;
+    }
+
+    return elf_exec_syscall_dispatch(
+        number,
+        argument0,
+        argument1,
+        argument2,
+        argument3,
+        argument4,
+        argument5
+    );
 }
 
 void elf_exec_user_fault(uint64_t vector)

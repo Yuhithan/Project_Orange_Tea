@@ -1,5 +1,8 @@
 #include "drivers/framebuffer.h"
 #include "custom/font.h"
+#include "core/type.h"
+
+uint32_t framebuffer_foreground = 0xFFFFFF;
 
 static volatile uint32_t *framebuffer_address;
 static uint32_t framebuffer_pitch_pixels;
@@ -38,6 +41,20 @@ uint32_t framebuffer_width(void)
 uint32_t framebuffer_height(void)
 {
     return framebuffer_height_pixels;
+}
+
+void framebuffer_color(uint32_t color) {
+    if (framebuffer_address == NULL)
+    {
+        return;
+    }
+
+    for (uint32_t y; y < framebuffer_height_pixels; y++) {
+        for (uint32_t x; x < framebuffer_width_pixels; x++) {
+            framebuffer_set_pixel(y,x,color);
+        }
+    }
+
 }
 
 void framebuffer_set_pixel(uint32_t x, uint32_t y, uint32_t color)

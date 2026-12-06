@@ -8,7 +8,7 @@ OSrm() {
 }
 
 OSbuild() {
-    docker run --rm -v "$PWD:/root/env" -w /root/env ort-build sh -lc 'cmake -S . -B build-docker && cmake --build build-docker --clean-first -j6'
+    docker run --rm -v "$PWD:/root/env" -w /root/env ort-build sh -lc 'cmake -S . -B build-docker -DORTOS_ENABLE_MUSL_TESTS=OFF && cmake --build build-docker --clean-first -j6'
 }
 
 muslbuild() {
@@ -23,7 +23,6 @@ musltest() {
         sh -lc '
             set -eu
             cmake -S . -B /tmp/ortos-musl-verify \
-                -DORTOS_ENABLE_MEMORY_TESTS=ON \
                 -DORTOS_ENABLE_MUSL_TESTS=ON
             cmake --build /tmp/ortos-musl-verify \
                 --target ortos_musl_smoke orangetea_iso -j2
@@ -65,13 +64,29 @@ OSdisk() {
         sh -lc '
             set -eu
             cmake -S . -B build-docker
-            cmake --build build-docker --target ortos_sysroot -j2
+            cmake --build build-docker \
+                --target orangetea_iso ortos_sysroot \
+                    ortos_musl_smoke ortos_calc -j2
 
             sysroot=build-docker/src/sysroot
             if [ ! -d "$sysroot" ]; then
                 echo "Runtime sysroot was not created: $sysroot" >&2
                 exit 1
             fi
+            musl_smoke=build-docker/src/musl-tests/MUSL.ELF
+            if [ ! -f "$musl_smoke" ]; then
+                echo "Musl smoke executable was not created: $musl_smoke" >&2
+                exit 1
+            fi
+            cp "$musl_smoke" "$sysroot/MUSL.ELF"
+
+            calc_elf=build-docker/src/musl-tests/CALC.ELF
+            if [ ! -f "$calc_elf" ]; then
+                echo "Calculator executable was not created: $calc_elf" >&2
+                exit 1
+            fi
+            mkdir -p "$sysroot/home/tests"
+            cp "$calc_elf" "$sysroot/home/tests/CALC.ELF"
 
             size_kib=$(du -sk "$sysroot" | cut -f1)
             file_count=$(find "$sysroot" -type f | wc -l)
@@ -93,7 +108,16 @@ OSdisk() {
         '
 }
 
-toolsbuild() {
+test() {
+    docker run --rm \
+        -v "$PWD:/root/env" \
+        -w /root/env \
+        ort-build \
+        sh -c 'x86_64-elf-g++'
+
+}
+
+tfftools() {
     docker run --rm \
         -v "$PWD:/root/env" \
         -w /root/env \
@@ -101,9 +125,17 @@ toolsbuild() {
         sh -c 'python3 tools/tff_to_bmp.py src/sysasset/font/tff/3270NerdFont-Regular.ttf include/custom/font.h'
 }
 
+imagetools() {
+ docker run --rm \
+        -v "$PWD:/root/env" \
+        -w /root/env \
+        ort-build \
+        sh -c 'python3 tools/image_to_bmp.py src/sysasset/logo/logo.png include/custom/logo.h'
+}
+
 OSrun() {
     #OSdisk
-    qemu-system-x86_64 -m 4G -snapshot -boot order=d \
+    qemu-system-x86_64 -m 1G -snapshot -boot order=d \
         -drive file=storage.img,format=raw,if=ide,index=0 \
         -cdrom build-docker/OrangeteaOS.iso \
         -vga std -d int,cpu_reset,guest_errors -D qemu.log
@@ -128,7 +160,9 @@ case "${1:-}" in
     OSrun)  OSrun ;;
     OSdisk) OSdisk ;;
     DObuild) DObuild ;;
-    toolsbuild) toolsbuild ;;
+    tfftools) tfftools ;;
+    imagetools) imagetools ;;
+    test) test ;;
     *)
         echo "Usage: $0 {OSdisk|OSrm|OSbuild|muslbuild|musltest|OSrun|DObuild|toolsbuild}"
         exit 1

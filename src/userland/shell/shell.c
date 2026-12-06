@@ -148,7 +148,7 @@ void shell_loop(void)
     keyboard_set_handler(shell_handle_keyboard);
     printf_("Files on storage:\n");
     shell_list_directory("/");
-    printf_(BLUE SHELL_PROMPT RESET);
+    printf_(ANSI_BLUE SHELL_PROMPT ANSI_RESET);
 
     for (;;) {
         char command[SHELL_INPUT_SIZE];
@@ -197,9 +197,9 @@ void shell_loop(void)
 
                         for (int i = 0; i < rows; i++)
                         {
-                            printf_(YELLOW "%s\n" RESET, logo[i]);
+                            printf_(ANSI_256_COLOR(208) "%s\n" RESET, logo[i]);
                         }
-                    printf_(YELLOW "Welcome to Orangetea OS\n" RESET);
+                            printf_(ANSI_256_COLOR(208) "Welcome to Orangetea OS\n" RESET);
 
             }
             else if (shell_command_equals(command, "cls")) {
@@ -260,12 +260,12 @@ void shell_loop(void)
                 }
             }
             else if (shell_command_equals(command, "asmexe")) {
-                printf_(GREEN "to use Assembly x86_64 sysntax to execute" RESET NEWLINE);
-                printf_(RED "Can break computer if wrong syntax executed" RESET NEWLINE);
+                printf_(ANSI_GREEN "to use Assembly x86_64 sysntax to execute" ANSI_RESET NEWLINE);
+                printf_(ANSI_RED "Can break computer if wrong syntax executed" ANSI_RESET NEWLINE);
             }
             else if (command[0] == 'a' && command[1] == 's' && command[2] == 'm' && command[3] == 'e' && command[4] == 'x' && command[5] == 'e' && command[6] == ' ') {
                 /*__asm__ volatile ("just wan to see");*/
-                printf_(YELLOW"not supported yet" RESET NEWLINE);
+                printf_(ANSI_YELLOW "not supported yet" ANSI_RESET NEWLINE);
             }
             else if (shell_command_equals(command, "exec")) {
                 printf_("Usage: exec <file.exe>\n");
@@ -280,7 +280,7 @@ void shell_loop(void)
                 } else {
                     int exit_status;
                     if (elf_exec_file(path, &exit_status) == 0)
-                        printf_("Program exited with status %d.\n", exit_status);
+                        printf_(ANSI_GREEN"Program exited with status %d."RESET NEWLINE, exit_status);
                 }
             }
             /*else if (shell_command_equals(command, "Dump")) {
@@ -305,6 +305,6 @@ void shell_loop(void)
             }
         }
 
-        printf_(BLUE SHELL_PROMPT RESET);
+        printf_(ANSI_BLUE SHELL_PROMPT ANSI_RESET);
     }
 }

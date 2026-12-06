@@ -17,8 +17,8 @@
 #define __NR_ioctl				65552
 #define __NR_pread64			65553
 #define __NR_pwrite64			65554
-#define __NR_readv				65555
-#define __NR_writev				65556
+#define __NR_readv				4108
+#define __NR_writev				4109
 #define __NR_access				65557
 #define __NR_pipe				65558
 #define __NR_select				65559

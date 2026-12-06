@@ -69,9 +69,14 @@ include src/CMakeFiles/ortos_musl_smoke.dir/progress.make
 src/CMakeFiles/ortos_musl_smoke: src/musl-tests/MUSL.ELF
 
 src/musl-tests/MUSL.ELF: /root/env/src/userspace/tests/musl_smoke.c
+src/musl-tests/MUSL.ELF: src/musl-sysroot/usr/include/stdio.h
+src/musl-tests/MUSL.ELF: src/musl-sysroot/usr/lib/crt1.o
+src/musl-tests/MUSL.ELF: src/musl-sysroot/usr/lib/crti.o
+src/musl-tests/MUSL.ELF: src/musl-sysroot/usr/lib/libc.a
+src/musl-tests/MUSL.ELF: src/musl-sysroot/usr/lib/crtn.o
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --blue --bold --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating musl-tests/MUSL.ELF"
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/musl-tests
-	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -m64 -static -no-pie -nostdlib -Wl,-e,_start -Wl,-z,noexecstack -I/root/env/build-docker/src/ortos-sysroot/usr/include /root/env/build-docker/src/ortos-sysroot/usr/lib/crt1.o /root/env/build-docker/src/ortos-sysroot/usr/lib/crti.o /root/env/src/userspace/tests/musl_smoke.c -L/root/env/build-docker/src/ortos-sysroot/usr/lib -lc -lgcc /root/env/build-docker/src/ortos-sysroot/usr/lib/crtn.o -o /root/env/build-docker/src/musl-tests/MUSL.ELF
+	cd /root/env/build-docker/src && /usr/local/bin/x86_64-elf-gcc -m64 -static -no-pie -nostdlib -Wl,-Ttext-segment=0x08000000 -Wl,-e,_start -Wl,-z,noexecstack -I/root/env/build-docker/src/musl-sysroot/usr/include /root/env/build-docker/src/musl-sysroot/usr/lib/crt1.o /root/env/build-docker/src/musl-sysroot/usr/lib/crti.o /root/env/src/userspace/tests/musl_smoke.c -L/root/env/build-docker/src/musl-sysroot/usr/lib -lc -lgcc /root/env/build-docker/src/musl-sysroot/usr/lib/crtn.o -o /root/env/build-docker/src/musl-tests/MUSL.ELF
 
 ortos_musl_smoke: src/CMakeFiles/ortos_musl_smoke
 ortos_musl_smoke: src/musl-tests/MUSL.ELF

@@ -174,6 +174,20 @@ ortos_musl_smoke/fast:
 .PHONY : ortos_musl_smoke/fast
 
 # Convenience name for target.
+src/CMakeFiles/ortos_calc.dir/rule:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_calc.dir/rule
+.PHONY : src/CMakeFiles/ortos_calc.dir/rule
+
+# Convenience name for target.
+ortos_calc: src/CMakeFiles/ortos_calc.dir/rule
+.PHONY : ortos_calc
+
+# fast build rule for target.
+ortos_calc/fast:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_calc.dir/build.make src/CMakeFiles/ortos_calc.dir/build
+.PHONY : ortos_calc/fast
+
+# Convenience name for target.
 src/CMakeFiles/ortos_kernel.dir/rule:
 	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_kernel.dir/rule
 .PHONY : src/CMakeFiles/ortos_kernel.dir/rule
@@ -248,6 +262,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... orangetea_iso"
+	@echo "... ortos_calc"
 	@echo "... ortos_kernel"
 	@echo "... ortos_musl"
 	@echo "... ortos_musl_smoke"

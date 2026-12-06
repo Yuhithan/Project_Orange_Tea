@@ -170,6 +170,19 @@ ortos_musl_smoke/fast:
 .PHONY : ortos_musl_smoke/fast
 
 #=============================================================================
+# Target rules for targets named ortos_calc
+
+# Build rule for target.
+ortos_calc: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ortos_calc
+.PHONY : ortos_calc
+
+# fast build rule for target.
+ortos_calc/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_calc.dir/build.make src/CMakeFiles/ortos_calc.dir/build
+.PHONY : ortos_calc/fast
+
+#=============================================================================
 # Target rules for targets named ortos_kernel
 
 # Build rule for target.
@@ -217,6 +230,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... orangetea_iso"
+	@echo "... ortos_calc"
 	@echo "... ortos_kernel"
 	@echo "... ortos_musl"
 	@echo "... ortos_musl_smoke"

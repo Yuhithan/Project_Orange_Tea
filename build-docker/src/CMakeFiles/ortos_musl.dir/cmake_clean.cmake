@@ -1,8 +1,10 @@
 file(REMOVE_RECURSE
   "CMakeFiles/ortos_musl"
-  "ortos-sysroot/usr/include/stdio.h"
-  "ortos-sysroot/usr/lib/crt1.o"
-  "ortos-sysroot/usr/lib/libc.a"
+  "musl-sysroot/usr/include/stdio.h"
+  "musl-sysroot/usr/lib/crt1.o"
+  "musl-sysroot/usr/lib/crti.o"
+  "musl-sysroot/usr/lib/crtn.o"
+  "musl-sysroot/usr/lib/libc.a"
 )
 
 # Per-language clean rules from dependency scanning.

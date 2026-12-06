@@ -9,16 +9,39 @@
 #define VIDEO_ATTRIBUTE 0x0F00
 #define VIDEO_CURSOR_COMMAND 0x3D4
 #define VIDEO_CURSOR_DATA 0x3D5
-#define RED "\033[1;31m"
-#define GREEN "\033[1;32m"
-#define YELLOW "\033[1;33m"
-#define BLUE "\033[1;34m"
-//#define ORANGE "\033[38;5;208m"
-#define RESET "\033[0m"
 #define NEWLINE "\n"
 #define VIDEO_DEFAULT_FOREGROUND 0x0F
+#define BLACK    0x000000
+#define RED      0xAA0000
+#define GREEN    0x00AA00
+#define YELLOW   0xAA5500
+#define BLUE     0x0000AA
+#define MAGENTA  0xAA00AA
+#define CYAN     0x00AAAA
+#define WHITE    0xAAAAAA
 
+#define BRIGHT_BLACK   0x555555
+#define BRIGHT_RED     0xFF5555
+#define BRIGHT_GREEN   0x55FF55
+#define BRIGHT_YELLOW  0xFFFF55
+#define BRIGHT_BLUE    0x5555FF
+#define BRIGHT_MAGENTA 0xFF55FF
+#define BRIGHT_CYAN    0x55FFFF
+#define BRIGHT_WHITE   0xFFFFFF
 
+#define ANSI_BLACK    "\033[30m"
+#define ANSI_RED      "\033[31m"
+#define ANSI_GREEN    "\033[32m"
+#define ANSI_YELLOW   "\033[33m"
+#define ANSI_BLUE     "\033[34m"
+#define ANSI_MAGENTA  "\033[35m"
+#define ANSI_CYAN     "\033[36m"
+#define ANSI_WHITE    "\033[37m"
+#define ANSI_RESET    "\033[0m"
+#define ANSI_256_COLOR(index) "\033[38;5;" #index "m"
+#define ANSI_RGB(red, green, blue) "\033[38;2;" #red ";" #green ";" #blue "m"
+
+#define RESET ANSI_RESET
 //Lang CODE
 #define EN_US_KEY_CODE_A 0x1E
 #define EN_US_KEY_CODE_B 0x30

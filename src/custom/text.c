@@ -14,10 +14,11 @@ uint8_t console_bold = 0;
 
 /* ANSI escape parser states */
 uint8_t ansi_state = 0;
-uint8_t ansi_params[4];
+uint8_t ansi_params[5];
 uint8_t ansi_param_count = 0;
 uint8_t ansi_param_value = 0;
 uint8_t ansi_has_value = 0;
+static uint8_t console_ansi_color = 7;
 
 size_t console_row;
 size_t console_column;
@@ -184,10 +185,52 @@ uint16_t console_attribute(void)
     return (uint16_t)foreground << 8;
 }
 
+static uint32_t console_get_rgb_color(uint8_t color, bool bright)
+{
+    static const uint32_t normal_colors[8] = {
+        BLACK, RED, GREEN, YELLOW, BLUE, MAGENTA, CYAN, WHITE
+    };
+    static const uint32_t bright_colors[8] = {
+        BRIGHT_BLACK, BRIGHT_RED, BRIGHT_GREEN, BRIGHT_YELLOW,
+        BRIGHT_BLUE, BRIGHT_MAGENTA, BRIGHT_CYAN, BRIGHT_WHITE
+    };
+
+    return bright ? bright_colors[color] : normal_colors[color];
+}
+
 void console_reset_color(void)
 {
     console_foreground = VIDEO_DEFAULT_FOREGROUND;
     console_bold = 0;
+    console_ansi_color = 7;
+    framebuffer_foreground = 0xFFFFFF;
+}
+
+static uint32_t console_palette_color(uint8_t index)
+{
+    if (index < 16) {
+        if (index < 8) {
+            return console_get_rgb_color(index, false);
+        }
+        return console_get_rgb_color(index - 8, true);
+    }
+
+    if (index >= 232) {
+        uint8_t level = (uint8_t)(8 + (index - 232) * 10);
+        return ((uint32_t)level << 16) |
+               ((uint32_t)level << 8) |
+               level;
+    }
+
+    index -= 16;
+    uint8_t level = index / 36;
+    uint8_t green = (index / 6) % 6;
+    uint8_t blue = index % 6;
+
+    static const uint8_t cube[6] = {0, 95, 135, 175, 215, 255};
+    return ((uint32_t)cube[level] << 16) |
+           ((uint32_t)cube[green] << 8) |
+           cube[blue];
 }
 
 void console_apply_ansi(void)
@@ -200,36 +243,45 @@ void console_apply_ansi(void)
         }
         else if (code == 1) {
             console_bold = 1;
+            framebuffer_foreground =
+                console_get_rgb_color(console_ansi_color, true);
         }
         else if (code >= 30 && code <= 37) {
-            /*
-             * ANSI: black, red, green, yellow,
-             *       blue, magenta, cyan, white
-             *
-             * Video:  black, blue, green, cyan,
-             *       red, magenta, brown, light grey
-             */
             const uint8_t colors[8] = {
                 0, 4, 2, 6, 1, 5, 3, 7
             };
 
             console_foreground = colors[code - 30];
+            console_ansi_color = code - 30;
+            framebuffer_foreground =
+                console_get_rgb_color(code - 30, console_bold);
         }
         else if (code >= 90 && code <= 97) {
+            const uint8_t color = code - 90;
+
             const uint8_t bright_colors[8] = {
                 8, 12, 10, 14, 9, 13, 11, 15
             };
 
-            console_foreground = bright_colors[code - 90];
+            console_foreground = bright_colors[color];
+            console_ansi_color = color;
+            framebuffer_foreground =
+                console_get_rgb_color(color, true);
         }
-    }
-
-    /*
-     * If bold is enabled, brighten normal ANSI colours.
-     * Bright ANSI colours are already bright.
-     */
-    if (console_bold && console_foreground < 8) {
-        console_foreground += 8;
+        else if (code == 38 && i + 2 < ansi_param_count &&
+                 ansi_params[i + 1] == 5) {
+            framebuffer_foreground =
+                console_palette_color(ansi_params[i + 2]);
+            i += 2;
+        }
+        else if (code == 38 && i + 4 < ansi_param_count &&
+                 ansi_params[i + 1] == 2) {
+            framebuffer_foreground =
+                ((uint32_t)ansi_params[i + 2] << 16) |
+                ((uint32_t)ansi_params[i + 3] << 8) |
+                ansi_params[i + 4];
+            i += 4;
+        }
     }
 }
 
@@ -266,7 +318,7 @@ void putchar_(char character)
         }
 
         if (character == ';') {
-            if (ansi_param_count < 4) {
+            if (ansi_param_count < 5) {
                 ansi_params[ansi_param_count++] =
                     ansi_has_value ? ansi_param_value : 0;
             }
@@ -277,7 +329,7 @@ void putchar_(char character)
         }
 
         if (character == 'm') {
-            if (ansi_param_count < 4) {
+            if (ansi_param_count < 5) {
                 ansi_params[ansi_param_count++] =
                     ansi_has_value ? ansi_param_value : 0;
             }
@@ -289,7 +341,7 @@ void putchar_(char character)
         return;
     }
 
-    if ((uint8_t)character == 0x1B) {
+    if (character == '\033') {
         ansi_state = 1;
         return;
     }
@@ -325,7 +377,8 @@ void putchar_(char character)
                 console_column * 8,
                 console_row * 16,
                 character,
-                0xFF6600, 1);
+                framebuffer_foreground,
+            1);
             console_column++;
 
             if (console_column >= framebuffer_width() / 8) {

@@ -3,6 +3,7 @@
 
 #include "x86_64/gdt.h"
 
+
 #define GDT_ENTRY_COUNT 7
 #define KERNEL_STACK_SIZE 16384
 #define GDT_TSS_INDEX (GDT_SELECTOR_TSS / 8)

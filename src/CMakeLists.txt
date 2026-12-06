@@ -9,6 +9,7 @@ set(ORTOS_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/ortos-objects")
 # ============================================================================
 
 find_program(ORTOS_C_COMPILER NAMES x86_64-elf-gcc gcc)
+find_program(ORTOS_CPP_COMPILER NAMES x86_64-elf-g++ g++)
 find_program(ORTOS_LINKER NAMES x86_64-elf-ld ld)
 find_program(ORTOS_ASSEMBLER NAMES nasm)
 find_program(GRUB_MKRESCUE NAMES grub-mkrescue)
@@ -30,6 +31,10 @@ if(NOT ORTOS_MAKE_EXECUTABLE)
     message(FATAL_ERROR "GNU make is required for the musl target.")
 endif()
 
+if(NOT ORTOS_CPP_COMPILER)
+    message(FATAL_ERROR "CPP COMPILER is required.")
+endif()
+
 # ============================================================================
 # Validate required directories
 # ============================================================================
@@ -47,8 +52,9 @@ endforeach()
 set(ORTOS_BOOT_ARCH x86_64)
 option(ORTOS_ENABLE_MEMORY_TESTS "Run Phase 1 memory tests during boot" OFF)
 option(ORTOS_ENABLE_MUSL_TESTS "Run the musl smoke ELF during boot" OFF)
+set(ORTOS_MUSL_SOURCE_DIR "${ORTOS_SOURCE_DIR}/libc/musl")
 set(ORTOS_MUSL_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/musl-build")
-set(ORTOS_MUSL_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/ortos-sysroot")
+set(ORTOS_MUSL_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/musl-sysroot")
 set(ORTOS_RUNTIME_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/sysroot")
 set(ORTOS_KERNEL_BIN "${CMAKE_CURRENT_BINARY_DIR}/../kernel.bin")
 set(ORTOS_MUSL_AR "ar" CACHE STRING "Archive tool used to build musl")
@@ -66,23 +72,27 @@ add_custom_target(ortos_sysroot
     COMMAND "${CMAKE_COMMAND}" -E copy_directory
             "${CMAKE_CURRENT_SOURCE_DIR}/../storage"
             "${ORTOS_RUNTIME_SYSROOT}"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory
+            "${ORTOS_MUSL_SYSROOT}/usr/include"
+            "${ORTOS_RUNTIME_SYSROOT}/usr/include"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory
+            "${ORTOS_MUSL_SYSROOT}/usr/lib"
+            "${ORTOS_RUNTIME_SYSROOT}/usr/lib"
     COMMAND "${CMAKE_COMMAND}" -E make_directory
             "${ORTOS_RUNTIME_SYSROOT}/boot"
     COMMAND "${CMAKE_COMMAND}" -E copy
             "${ORTOS_KERNEL_BIN}"
             "${ORTOS_RUNTIME_SYSROOT}/boot/kernel.bin"
-    COMMAND "${CMAKE_COMMAND}" -E copy
-            "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
-            "${ORTOS_RUNTIME_SYSROOT}/usr/lib/libc.a"
-    DEPENDS ortos_sysroot_builder
+    DEPENDS ortos_musl
     COMMENT "Creating ORTos runtime sysroot"
     VERBATIM
 )
+add_dependencies(ortos_sysroot ortos_sysroot_builder)
 
 add_custom_target(ortos_musl
     COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/../tools/prepare_ortos_musl.py"
-            --source "${ORTOS_SOURCE_DIR}/libc/musl"
+            --source "${ORTOS_MUSL_SOURCE_DIR}"
             --destination "${ORTOS_MUSL_BUILD_DIR}"
             --overlay "${ORTOS_SOURCE_DIR}/libc/ortos"
 
@@ -109,6 +119,8 @@ add_custom_target(ortos_musl
     BYPRODUCTS
         "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
         "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
         "${ORTOS_MUSL_SYSROOT}/usr/include/stdio.h"
 
     COMMENT "Building static x86_64 musl for ORTos"
@@ -127,6 +139,7 @@ add_custom_command(
             -static
             -no-pie
             -nostdlib
+            -Wl,-Ttext-segment=0x08000000
             -Wl,-e,_start
             -Wl,-z,noexecstack
             "-I${ORTOS_MUSL_SYSROOT}/usr/include"
@@ -140,10 +153,51 @@ add_custom_command(
             -o "${ORTOS_MUSL_SMOKE_ELF}"
     DEPENDS
         "${ORTOS_SOURCE_DIR}/userspace/tests/musl_smoke.c"
+        "${ORTOS_MUSL_SYSROOT}/usr/include/stdio.h"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
     VERBATIM
 )
 add_custom_target(ortos_musl_smoke DEPENDS "${ORTOS_MUSL_SMOKE_ELF}")
 add_dependencies(ortos_musl_smoke ortos_musl)
+
+set(ORTOS_CALC_ELF
+    "${CMAKE_CURRENT_BINARY_DIR}/musl-tests/CALC.ELF"
+)
+add_custom_command(
+    OUTPUT "${ORTOS_CALC_ELF}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "${CMAKE_CURRENT_BINARY_DIR}/musl-tests"
+    COMMAND "${ORTOS_C_COMPILER}"
+            -m64
+            -static
+            -no-pie
+            -nostdlib
+            -Wl,-Ttext-segment=0x08000000
+            -Wl,-e,_start
+            -Wl,-z,noexecstack
+            "-I${ORTOS_MUSL_SYSROOT}/usr/include"
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../storage/home/tests/calc.c"
+            "-L${ORTOS_MUSL_SYSROOT}/usr/lib"
+            -lc
+            -lgcc
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
+            -o "${ORTOS_CALC_ELF}"
+    DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/../storage/home/tests/calc.c"
+        "${ORTOS_MUSL_SYSROOT}/usr/include/stdio.h"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
+    VERBATIM
+)
+add_custom_target(ortos_calc DEPENDS "${ORTOS_CALC_ELF}")
+add_dependencies(ortos_calc ortos_musl)
 
 # ============================================================================
 # Kernel C sources
@@ -164,6 +218,7 @@ set(ORTOS_KERNEL_C_SOURCES
     "${ORTOS_SOURCE_DIR}/kernel/exec/execute.c"
     "${ORTOS_SOURCE_DIR}/kernel/exec/elf.c"
     "${ORTOS_SOURCE_DIR}/kernel/exec/loader.c"
+    "${ORTOS_SOURCE_DIR}/arch/${ORTOS_BOOT_ARCH}/syscall/syscall_init.c"
     "${ORTOS_SOURCE_DIR}/userland/shell/shell.c"
     "${ORTOS_SOURCE_DIR}/userland/shell/string.c"
     "${ORTOS_SOURCE_DIR}/userland/shell/batch.c"
@@ -176,6 +231,7 @@ set(ORTOS_KERNEL_C_SOURCES
     "${ORTOS_SOURCE_DIR}/drivers/ps2.c"
     "${ORTOS_SOURCE_DIR}/drivers/keyboard/keyboard.c"
     "${ORTOS_SOURCE_DIR}/drivers/framebuffer.c"
+    "${ORTOS_SOURCE_DIR}/custom/boot.c"
     "${ORTOS_SOURCE_DIR}/custom/text.c"
     "${ORTOS_SOURCE_DIR}/fat/disk.c"
     "${ORTOS_SOURCE_DIR}/fat/fat.c"
@@ -187,20 +243,6 @@ if(ORTOS_ENABLE_MEMORY_TESTS)
         "${ORTOS_SOURCE_DIR}/kernel/memory/memory_test.c"
     )
 endif()
-
-# ============================================================================
-# LibC
-# ============================================================================
-
-#    set(ORTOS_LIBC_DIR_SOURCE_musllib
-#        ${ORTOS_LIBC_DIR_SOURCE}
-#        "${ORTOS_LIBC_DIR_SOURCE}/stdio/stdio.c"
-#    )
-#
-#    set(ORTOS_LIBC_DIR_INCLUDE_musllib
-#        ${ORTOS_LIBC_DIR_INCLUDE}
-#        "${ORTOS_LIBC_DIR_INCLUDE}/stdio.c"
-#    )
 
 # ============================================================================
 # Validate source files
@@ -220,10 +262,13 @@ file(GLOB_RECURSE ORTOS_KERNEL_HEADERS CONFIGURE_DEPENDS
     "${ORTOS_INCLUDE_DIR}/core/*.h"
     "${ORTOS_INCLUDE_DIR}/drivers/*.h"
     "${ORTOS_INCLUDE_DIR}/exec/*.h"
+    "${ORTOS_INCLUDE_DIR}/syscall/diet/*.h"
     "${ORTOS_INCLUDE_DIR}/apps/shell/*.h"
     "${ORTOS_INCLUDE_DIR}/${ORTOS_BOOT_ARCH}/*.h"
     "${ORTOS_INCLUDE_DIR}/custom/text.h"
     "${ORTOS_INCLUDE_DIR}/custom/font.h"
+    "${ORTOS_INCLUDE_DIR}/custom/boot.h"
+    "${ORTOS_INCLUDE_DIR}/custom/logo.h"
     "${ORTOS_INCLUDE_DIR}/fat/*.h"
 )
 
@@ -240,6 +285,7 @@ set(ORTOS_BOOT_ASM_SOURCES
     #"${ORTOS_SOURCE_DIR}/arch/${ORTOS_BOOT_ARCH}/fs/ntfs.asm"
     "${ORTOS_SOURCE_DIR}/arch/${ORTOS_BOOT_ARCH}/port.asm"
     "${ORTOS_SOURCE_DIR}/arch/${ORTOS_BOOT_ARCH}/user_exec.asm"
+    "${ORTOS_SOURCE_DIR}/arch/${ORTOS_BOOT_ARCH}/syscall/sys_entry.asm"
     "${ORTOS_SOURCE_DIR}/arch/${ORTOS_BOOT_ARCH}/idt_.asm"
 )
 
@@ -366,7 +412,7 @@ add_custom_target(
     ortos_kernel ALL
     DEPENDS "${ORTOS_KERNEL_BIN}"
 )
-add_dependencies(ortos_sysroot ortos_kernel ortos_musl)
+add_dependencies(ortos_sysroot ortos_kernel)
 
 # ============================================================================
 # Bootable ISO

@@ -196,7 +196,13 @@ ORTOS_ARCH:STRING=x86_64
 ORTOS_ASSEMBLER:FILEPATH=/usr/bin/nasm
 
 //Path to a program.
+ORTOS_CPP_COMPILER:FILEPATH=/usr/local/bin/x86_64-elf-g++
+
+//Path to a program.
 ORTOS_C_COMPILER:FILEPATH=/usr/local/bin/x86_64-elf-gcc
+
+//Run the dietlibc smoke ELF during boot
+ORTOS_ENABLE_DIETLIBC_TESTS:BOOL=OFF
 
 //Run Phase 1 memory tests during boot
 ORTOS_ENABLE_MEMORY_TESTS:BOOL=OFF

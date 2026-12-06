@@ -71,7 +71,7 @@ src/CMakeFiles/ortos_musl:
 	cd /root/env/build-docker/src && /usr/bin/python3 /root/env/src/../tools/prepare_ortos_musl.py --source /root/env/src/libc/musl --destination /root/env/build-docker/src/musl-build --overlay /root/env/src/libc/ortos
 	cd /root/env/build-docker/src && /usr/bin/cmake -E env CC=/usr/local/bin/x86_64-elf-gcc AR=ar RANLIB=ranlib CFLAGS=-fno-stack-protector /usr/bin/cmake -E chdir /root/env/build-docker/src/musl-build /root/env/build-docker/src/musl-build/configure --target=x86_64-elf --prefix=/usr --syslibdir=/lib --disable-shared
 	cd /root/env/build-docker/src && /usr/bin/cmake -E env --unset=MAKEFLAGS /usr/bin/cmake -E chdir /root/env/build-docker/src/musl-build /usr/bin/gmake -j2
-	cd /root/env/build-docker/src && /usr/bin/cmake -E env --unset=MAKEFLAGS /usr/bin/cmake -E chdir /root/env/build-docker/src/musl-build /usr/bin/gmake install DESTDIR=/root/env/build-docker/src/ortos-sysroot
+	cd /root/env/build-docker/src && /usr/bin/cmake -E env --unset=MAKEFLAGS /usr/bin/cmake -E chdir /root/env/build-docker/src/musl-build /usr/bin/gmake install DESTDIR=/root/env/build-docker/src/musl-sysroot
 
 ortos_musl: src/CMakeFiles/ortos_musl
 ortos_musl: src/CMakeFiles/ortos_musl.dir/build.make

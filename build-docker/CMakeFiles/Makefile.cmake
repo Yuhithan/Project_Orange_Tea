@@ -53,6 +53,7 @@ set(CMAKE_DEPEND_INFO_FILES
   "src/CMakeFiles/ortos_sysroot.dir/DependInfo.cmake"
   "src/CMakeFiles/ortos_musl.dir/DependInfo.cmake"
   "src/CMakeFiles/ortos_musl_smoke.dir/DependInfo.cmake"
+  "src/CMakeFiles/ortos_calc.dir/DependInfo.cmake"
   "src/CMakeFiles/ortos_kernel.dir/DependInfo.cmake"
   "src/CMakeFiles/orangetea_iso.dir/DependInfo.cmake"
   "src/CMakeFiles/run_os.dir/DependInfo.cmake"

@@ -1,0 +1,44 @@
+From: MyOS toolchain
+Subject: [PATCH] Add x86_64-myos GCC target configuration
+
+--- a/config.sub
++++ b/config.sub
+@@ -1748,3 +1748,3 @@
+ 	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
+-	     | fiwix* )
++	     | fiwix* | myos* )
+ 		;;
+--- a/gcc/config.gcc
++++ b/gcc/config.gcc
+@@ -1935,6 +1935,9 @@
+ x86_64-*-elf*)
+ 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h"
+ 	;;
++x86_64-*-myos*)
++	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h myos/myos.h"
++	;;
+ x86_64-*-rtems*)
+ 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h i386/rtemself.h rtems.h"
+ 	;;
+--- /dev/null
++++ b/gcc/config/myos/myos.h
+@@ -0,0 +1,13 @@
++/* GCC target definitions for MyOS.  */
++#ifndef GCC_MYOS_H
++#define GCC_MYOS_H
++
++#undef TARGET_OS_CPP_BUILTINS
++#define TARGET_OS_CPP_BUILTINS() \
++  do \
++    { \
++      builtin_define ("__myos__"); \
++      builtin_define ("__MYOS__"); \
++    } \
++  while (0)
++
++#endif
+--- a/libgcc/config.host
++++ b/libgcc/config.host
+@@ -744,1 +744,1 @@
+-x86_64-*-elf* | x86_64-*-rtems*)
++x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-myos*)

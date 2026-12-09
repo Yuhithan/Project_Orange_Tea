@@ -1,0 +1,32 @@
+From: MyOS toolchain
+Subject: [PATCH] Add x86_64-myos ELF target support
+
+--- a/config.sub
++++ b/config.sub
+@@ -1752,3 +1752,3 @@
+ 	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
+-	     | fiwix* | mlibc* | cos* | mbr* | ironclad* )
++	     | fiwix* | mlibc* | cos* | mbr* | ironclad* | myos* )
+ 		;;
+--- a/bfd/config.bfd
++++ b/bfd/config.bfd
+@@ -684,1 +684,2 @@
+-  x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-fuchsia | x86_64-*-genode*)
++  x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-fuchsia | x86_64-*-genode* \
++  | x86_64-*-myos*)
+--- a/gas/configure.tgt
++++ b/gas/configure.tgt
+@@ -228,6 +228,7 @@
+   i386-*-beospe*)			fmt=coff em=pe ;;
+   i386-*-beos*)				fmt=elf ;;
+   i386-*-elfiamcu)			fmt=elf arch=iamcu ;;
++  i386-*-myos*)				fmt=elf ;;
+   i386-*-elf*)				fmt=elf ;;
+   i386-*-fuchsia*)			fmt=elf ;;
+   i386-*-haiku*)			fmt=elf em=haiku ;;
+--- a/ld/configure.tgt
++++ b/ld/configure.tgt
+@@ -1039,1 +1039,2 @@
+-x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-fuchsia* | x86_64-*-genode*)
++x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-fuchsia* | x86_64-*-genode* \
++| x86_64-*-myos*)

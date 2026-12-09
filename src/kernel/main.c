@@ -114,14 +114,7 @@ static bool parse_framebuffer_tag(uint64_t multiboot_info_addr)
     return false;
 }
 
-static void boot_screen_wait_one_second(void)
-{
-    uint8_t second = rtc_seconds();
 
-    while (rtc_seconds() == second) {
-        __asm__ volatile ("pause");
-    }
-}
 
 void kmain(uint64_t multiboot_magic,
            uint64_t multiboot_info_addr, int64_t)

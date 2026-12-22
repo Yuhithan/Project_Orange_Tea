@@ -5,11 +5,16 @@
 #include "x86_64/rtc.h"
 #include "drivers/keyboard.h"
 #include "x86_64/gdt.h"
-#include "userland/shell/shell.h"
+//#include "userland/shell/shell.h"
+// #include "custom/text.h"
+// #include "drivers/printf.h"
+#include "exec/execute.h"
+#include "fat/fat.h"
 #include "x86_64/port.h"
 #include "custom/boot.h"
 #include "custom/text.h"
 #include "drivers/framebuffer.h"
+#include "exec/execute.h"
 #include "fat/storage.h"
 #include "core/type.h"
 #include "syscall/diet/syscall.h"
@@ -224,6 +229,12 @@ void kmain(uint64_t multiboot_magic,
     }
     printf_("Orange Tea OS kernel\n");
     printf_("Multiboot2 information received.\n");
-    shell_loop();
+    //shell_loop();
+    int exit_status;
+    if (elf_exec_file("/bin/shell.elf", &exit_status) != 0) {
+        printf_("Failed to execute /bin/shell.elf\n");
+    } else {
+        printf_("Shell exited with status %d\n", exit_status);
+    }
     halt();
 }

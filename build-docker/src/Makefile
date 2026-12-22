@@ -202,6 +202,20 @@ ortos_upd/fast:
 .PHONY : ortos_upd/fast
 
 # Convenience name for target.
+src/CMakeFiles/ortos_shell.dir/rule:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_shell.dir/rule
+.PHONY : src/CMakeFiles/ortos_shell.dir/rule
+
+# Convenience name for target.
+ortos_shell: src/CMakeFiles/ortos_shell.dir/rule
+.PHONY : ortos_shell
+
+# fast build rule for target.
+ortos_shell/fast:
+	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_shell.dir/build.make src/CMakeFiles/ortos_shell.dir/build
+.PHONY : ortos_shell/fast
+
+# Convenience name for target.
 src/CMakeFiles/ortos_kernel.dir/rule:
 	cd /root/env/build-docker && $(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_kernel.dir/rule
 .PHONY : src/CMakeFiles/ortos_kernel.dir/rule
@@ -280,6 +294,7 @@ help:
 	@echo "... ortos_kernel"
 	@echo "... ortos_musl"
 	@echo "... ortos_musl_smoke"
+	@echo "... ortos_shell"
 	@echo "... ortos_sysroot"
 	@echo "... ortos_upd"
 	@echo "... run_os"

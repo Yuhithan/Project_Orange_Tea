@@ -2,7 +2,6 @@ file(REMOVE_RECURSE
   "../kernel.bin"
   "CMakeFiles/ortos_kernel"
   "ortos-objects/address_space_ebd9b736d3f1031de4919995d5dd130f.o"
-  "ortos-objects/batch_537204d62c6daf1ccbaf37b4c5736023.o"
   "ortos-objects/boot_994e40abdab8427d309198d1cddca0e4.o"
   "ortos-objects/boot_header_ce191ae3c0a9a4e4e5217693e3506a37.o"
   "ortos-objects/boot_idt__7df21b57a4ce99fc9abe0d406b1d0f65.o"
@@ -30,9 +29,7 @@ file(REMOVE_RECURSE
   "ortos-objects/printf_d27689fbbea27869a4cf747cd594ecb9.o"
   "ortos-objects/ps2_b0bfb0325045a72496dbd53322fdd566.o"
   "ortos-objects/rtc_2ee448772987b277ac1c574689178ef8.o"
-  "ortos-objects/shell_6898503a68cb2ed7270eb93a990f2e81.o"
   "ortos-objects/storage_92d77d26253572c4b08d638687822776.o"
-  "ortos-objects/string_f8329df1f0cd819f82c256a17db36f1b.o"
   "ortos-objects/syscall_init_c645641206a5d2a13151e9af61d4effa.o"
   "ortos-objects/text_257a4f1c40b68f9f1b81ab69c0be4875.o"
 )

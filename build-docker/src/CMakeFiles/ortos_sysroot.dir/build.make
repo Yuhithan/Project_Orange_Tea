@@ -73,6 +73,8 @@ src/CMakeFiles/ortos_sysroot:
 	cd /root/env/build-docker/src && /usr/bin/cmake -E copy_directory /root/env/src/../storage /root/env/build-docker/src/sysroot
 	cd /root/env/build-docker/src && /usr/bin/cmake -E copy_directory /root/env/build-docker/src/musl-sysroot/usr/include /root/env/build-docker/src/sysroot/usr/include
 	cd /root/env/build-docker/src && /usr/bin/cmake -E copy_directory /root/env/build-docker/src/musl-sysroot/usr/lib /root/env/build-docker/src/sysroot/usr/lib
+	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/sysroot/bin
+	cd /root/env/build-docker/src && /usr/bin/cmake -E copy /root/env/build-docker/src/bin/shell.elf /root/env/build-docker/src/sysroot/bin/shell.elf
 	cd /root/env/build-docker/src && /usr/bin/cmake -E make_directory /root/env/build-docker/src/sysroot/boot
 	cd /root/env/build-docker/src && /usr/bin/cmake -E copy /root/env/build-docker/src/../kernel.bin /root/env/build-docker/src/sysroot/boot/kernel.bin
 

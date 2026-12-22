@@ -40,6 +40,12 @@ download_gcc() {
         "https://gcc.gnu.org/pub/gcc/releases/gcc-$GCC_VERSION/gcc-$GCC_VERSION.tar.xz" \
         "$GCC_SHA512"
 }
+download_bash() {
+    download_archive \
+        "bash-$BASH_VERSION.tar.xz" \
+        "https://ftp.gnu.org/gnu/bash/bash-$BASH_VERSION.tar.xz" \
+        "$BASH_SHA512"
+}
 
 case "${1:-all}" in
     binutils) download_binutils ;;
@@ -47,6 +53,7 @@ case "${1:-all}" in
     all)
         download_binutils
         download_gcc
+        download_bash
         ;;
     *) die "usage: $0 [binutils|gcc|all]" ;;
 esac

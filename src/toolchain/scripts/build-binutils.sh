@@ -2,6 +2,11 @@
 
 source "$(dirname "$0")/common.sh"
 
+if [ "$(uname -s)" != Linux ]; then
+    run_build_container build-binutils.sh
+    exit
+fi
+
 require_linux_build_host
 validate_jobs
 for command_name in make gcc g++ bison flex makeinfo patch tar; do
@@ -20,7 +25,7 @@ source_dir=$(ensure_source \
     "configure")
 apply_version_patch \
     "$source_dir" \
-    "$TOOLCHAIN_DIR/patches/binutils/binutils-$BINUTILS_VERSION-myos.patch"
+    "$TOOLCHAIN_DIR/patches/binutils/binutils-$BINUTILS_VERSION-ort.patch"
 
 mkdir -p "$BINUTILS_BUILD_DIR" "$PREFIX" "$SYSROOT/usr/include" "$SYSROOT/usr/lib"
 cd "$BINUTILS_BUILD_DIR"

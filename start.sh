@@ -57,55 +57,115 @@ musltest() {
 }
 
 OSdisk() {
-    docker run --rm \
-        -v "$PWD:/root/env" \
-        -w /root/env \
-        ort-build \
-        sh -lc '
-            set -eu
-            cmake -S . -B build-docker
-            cmake --build build-docker \
-                --target orangetea_iso ortos_sysroot \
-                    ortos_musl_smoke ortos_calc -j2
+   docker run --rm \
+    -v "$PWD:/root/env" \
+    -w /root/env \
+    ort-build \
+    sh -lc '
+        set -eux
 
-            sysroot=build-docker/src/sysroot
-            if [ ! -d "$sysroot" ]; then
-                echo "Runtime sysroot was not created: $sysroot" >&2
-                exit 1
+        image=storage.img.tmp
+
+        trap '\''rc=$?
+            if [ "$rc" -ne 0 ]; then
+                echo "BUILD FAILED with exit code $rc"
+                echo "Current directory:"
+                pwd
+                echo "Storage files:"
+                ls -lh storage.img* 2>/dev/null || true
+                echo "Sysroot:"
+                ls -lah build-docker/src/sysroot 2>/dev/null || true
             fi
-            musl_smoke=build-docker/src/musl-tests/MUSL.ELF
-            if [ ! -f "$musl_smoke" ]; then
-                echo "Musl smoke executable was not created: $musl_smoke" >&2
-                exit 1
-            fi
-            cp "$musl_smoke" "$sysroot/MUSL.ELF"
+            rm -f "$image"
+            exit "$rc"
+        '\'' EXIT
 
-            calc_elf=build-docker/src/musl-tests/CALC.ELF
-            if [ ! -f "$calc_elf" ]; then
-                echo "Calculator executable was not created: $calc_elf" >&2
-                exit 1
-            fi
-            mkdir -p "$sysroot/home/tests"
-            cp "$calc_elf" "$sysroot/home/tests/CALC.ELF"
+        # Check required tools
+        command -v cmake
+        command -v mformat
+        command -v mcopy
+        command -v mmd
+        command -v dd
 
-            size_kib=$(du -sk "$sysroot" | cut -f1)
-            file_count=$(find "$sysroot" -type f | wc -l)
-            sectors=$((size_kib * 2 + file_count * 8 + 4096))
-            if [ "$sectors" -lt 2880 ]; then
-                sectors=2880
-            fi
+        # Configure
+        cmake -S . -B build-docker
 
-            image=storage.img.tmp
-            trap '\''rm -f "$image"'\'' 0
-            dd if=/dev/zero of="$image" bs=512 count="$sectors" status=none
-            mformat -i "$image" -T "$sectors" ::
+        # Build everything
+        cmake --build build-docker \
+            --target orangetea_iso ortos_sysroot \
+                    ortos_musl_smoke ortos_calc ortos_upd \
+            -j2
 
-            for file in "$sysroot"/* "$sysroot"/.[!.]* "$sysroot"/..?*; do
-                [ -e "$file" ] || continue
-                mcopy -s -o -i "$image" "$file" "::/"
-            done
-            mv -f "$image" storage.img
-        '
+        # Runtime sysroot
+        sysroot=build-docker/src/sysroot
+
+        test -d "$sysroot"
+
+        # MUSL
+        musl_smoke=build-docker/src/musl-tests/MUSL.ELF
+        test -f "$musl_smoke"
+        cp "$musl_smoke" "$sysroot/MUSL.ELF"
+
+        # CALC
+        calc_elf=build-docker/src/musl-tests/CALC.ELF
+        test -f "$calc_elf"
+
+        mkdir -p "$sysroot/home/tests"
+        cp "$calc_elf" "$sysroot/home/tests/CALC.ELF"
+
+        # UPD
+        upd_elf=build-docker/src/musl-tests/UPD.ELF
+        test -f "$upd_elf"
+
+        cp "$upd_elf" "$sysroot/home/tests/UPD.ELF"
+
+        # Verify executables
+        ls -lh "$sysroot/MUSL.ELF"
+        ls -lh "$sysroot/home/tests/"
+
+        # Calculate image size
+        size_kib=$(du -sk "$sysroot" | cut -f1)
+        file_count=$(find "$sysroot" -type f | wc -l)
+        sectors=$((size_kib * 2 + file_count * 8 + 4096))
+
+        if [ "$sectors" -lt 2880 ]; then
+            sectors=2880
+        fi
+
+        echo "Image sectors: $sectors"
+
+        # Create image
+        rm -f "$image"
+
+        dd if=/dev/zero \
+            of="$image" \
+            bs=512 \
+            count="$sectors" \
+            status=none
+
+        # Format FAT
+        mformat -i "$image" -T "$sectors" ::
+
+        # Copy sysroot
+        for file in "$sysroot"/* "$sysroot"/.[!.]* "$sysroot"/..?*; do
+            [ -e "$file" ] || continue
+            echo "Copying: $file"
+            mcopy -s -o -i "$image" "$file" "::/"
+        done
+
+        # Verify FAT image
+        mdir -i "$image" ::
+
+        # Publish image
+        mv -f "$image" storage.img
+
+        test -f storage.img
+
+        echo "================================"
+        echo "ORTOS BUILD SUCCESSFUL"
+        echo "================================"
+        ls -lh storage.img
+    ' 
 }
 
 test() {

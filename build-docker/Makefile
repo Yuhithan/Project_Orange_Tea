@@ -183,6 +183,19 @@ ortos_calc/fast:
 .PHONY : ortos_calc/fast
 
 #=============================================================================
+# Target rules for targets named ortos_upd
+
+# Build rule for target.
+ortos_upd: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 ortos_upd
+.PHONY : ortos_upd
+
+# fast build rule for target.
+ortos_upd/fast:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_upd.dir/build.make src/CMakeFiles/ortos_upd.dir/build
+.PHONY : ortos_upd/fast
+
+#=============================================================================
 # Target rules for targets named ortos_kernel
 
 # Build rule for target.
@@ -235,6 +248,7 @@ help:
 	@echo "... ortos_musl"
 	@echo "... ortos_musl_smoke"
 	@echo "... ortos_sysroot"
+	@echo "... ortos_upd"
 	@echo "... run_os"
 	@echo "... ortos_sysroot_builder"
 .PHONY : help

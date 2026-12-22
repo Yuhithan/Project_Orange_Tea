@@ -92,6 +92,7 @@ src/clean: src/CMakeFiles/ortos_sysroot.dir/clean
 src/clean: src/CMakeFiles/ortos_musl.dir/clean
 src/clean: src/CMakeFiles/ortos_musl_smoke.dir/clean
 src/clean: src/CMakeFiles/ortos_calc.dir/clean
+src/clean: src/CMakeFiles/ortos_upd.dir/clean
 src/clean: src/CMakeFiles/ortos_kernel.dir/clean
 src/clean: src/CMakeFiles/orangetea_iso.dir/clean
 src/clean: src/CMakeFiles/run_os.dir/clean
@@ -228,6 +229,32 @@ ortos_calc: src/CMakeFiles/ortos_calc.dir/rule
 src/CMakeFiles/ortos_calc.dir/clean:
 	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_calc.dir/build.make src/CMakeFiles/ortos_calc.dir/clean
 .PHONY : src/CMakeFiles/ortos_calc.dir/clean
+
+#=============================================================================
+# Target rules for target src/CMakeFiles/ortos_upd.dir
+
+# All Build rule for target.
+src/CMakeFiles/ortos_upd.dir/all: src/CMakeFiles/ortos_musl.dir/all
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_upd.dir/build.make src/CMakeFiles/ortos_upd.dir/depend
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_upd.dir/build.make src/CMakeFiles/ortos_upd.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/root/env/build-docker/CMakeFiles --progress-num=43 "Built target ortos_upd"
+.PHONY : src/CMakeFiles/ortos_upd.dir/all
+
+# Build rule for subdir invocation for target.
+src/CMakeFiles/ortos_upd.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /root/env/build-docker/CMakeFiles 2
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 src/CMakeFiles/ortos_upd.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /root/env/build-docker/CMakeFiles 0
+.PHONY : src/CMakeFiles/ortos_upd.dir/rule
+
+# Convenience name for target.
+ortos_upd: src/CMakeFiles/ortos_upd.dir/rule
+.PHONY : ortos_upd
+
+# clean rule for target.
+src/CMakeFiles/ortos_upd.dir/clean:
+	$(MAKE) $(MAKESILENT) -f src/CMakeFiles/ortos_upd.dir/build.make src/CMakeFiles/ortos_upd.dir/clean
+.PHONY : src/CMakeFiles/ortos_upd.dir/clean
 
 #=============================================================================
 # Target rules for target src/CMakeFiles/ortos_kernel.dir

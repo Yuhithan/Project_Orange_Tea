@@ -4,8 +4,8 @@ set -euo pipefail
 
 TOOLCHAIN_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 
-TARGET=${TARGET:-x86_64-myos}
-CANONICAL_TARGET=${CANONICAL_TARGET:-x86_64-pc-myos}
+TARGET=${TARGET:-x86_64-ort}
+CANONICAL_TARGET=${CANONICAL_TARGET:-x86_64-pc-ort}
 ARCH=${ARCH:-x86-64}
 ABI=${ABI:-sysv}
 BINUTILS_VERSION=${BINUTILS_VERSION:-2.43.1}
@@ -25,6 +25,21 @@ JOBS=${JOBS:-1}
 die() {
     printf 'toolchain: error: %s\n' "$*" >&2
     exit 1
+}
+
+run_build_container() {
+    local script=$1 project_dir
+    project_dir=$(cd -- "$TOOLCHAIN_DIR/../.." && pwd)
+    command -v docker >/dev/null 2>&1 || die "Docker is required to build the GNU toolchain on macOS"
+
+    docker run --rm \
+        -v "$project_dir:/root/env" \
+        -w /root/env \
+        -e TARGET -e CANONICAL_TARGET -e ARCH -e ABI \
+        -e BINUTILS_VERSION -e BINUTILS_SHA512 \
+        -e GCC_VERSION -e GCC_SHA512 -e JOBS \
+        ort-build \
+        sh -lc "bash src/toolchain/scripts/$script"
 }
 
 require_cmd() {
@@ -87,7 +102,7 @@ ensure_source() {
 
 apply_version_patch() {
     local source=$1 patch_file=$2
-    local marker="$source/.myos-target-patch"
+    local marker="$source/.ort-target-patch"
 
     [ -f "$patch_file" ] || die "no target patch for this source version: $patch_file"
 

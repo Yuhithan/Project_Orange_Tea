@@ -89,7 +89,14 @@ add_custom_target(ortos_sysroot
 )
 add_dependencies(ortos_sysroot ortos_sysroot_builder)
 
-add_custom_target(ortos_musl
+file(GLOB_RECURSE ORTOS_MUSL_INPUTS CONFIGURE_DEPENDS
+    "${ORTOS_MUSL_SOURCE_DIR}/*"
+    "${ORTOS_SOURCE_DIR}/libc/ortos/*"
+)
+set(ORTOS_MUSL_STAMP "${ORTOS_MUSL_BUILD_DIR}/ortos-musl.stamp")
+
+add_custom_command(
+    OUTPUT "${ORTOS_MUSL_STAMP}"
     COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/../tools/prepare_ortos_musl.py"
             --source "${ORTOS_MUSL_SOURCE_DIR}"
@@ -115,6 +122,7 @@ add_custom_target(ortos_musl
             "${CMAKE_COMMAND}" -E chdir "${ORTOS_MUSL_BUILD_DIR}"
             "${ORTOS_MAKE_EXECUTABLE}" install
             "DESTDIR=${ORTOS_MUSL_SYSROOT}"
+    COMMAND "${CMAKE_COMMAND}" -E touch "${ORTOS_MUSL_STAMP}"
 
     BYPRODUCTS
         "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
@@ -123,9 +131,14 @@ add_custom_target(ortos_musl
         "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
         "${ORTOS_MUSL_SYSROOT}/usr/include/stdio.h"
 
+    DEPENDS
+        ${ORTOS_MUSL_INPUTS}
+        "${CMAKE_CURRENT_SOURCE_DIR}/../tools/prepare_ortos_musl.py"
+
     COMMENT "Building static x86_64 musl for ORTos"
     VERBATIM
 )
+add_custom_target(ortos_musl DEPENDS "${ORTOS_MUSL_STAMP}")
 
 set(ORTOS_MUSL_SMOKE_ELF
     "${CMAKE_CURRENT_BINARY_DIR}/musl-tests/MUSL.ELF"
@@ -166,6 +179,9 @@ add_dependencies(ortos_musl_smoke ortos_musl)
 set(ORTOS_CALC_ELF
     "${CMAKE_CURRENT_BINARY_DIR}/musl-tests/CALC.ELF"
 )
+set(ORTOS_UPD_ELF
+    "${CMAKE_CURRENT_BINARY_DIR}/musl-tests/UPD.ELF"
+)
 add_custom_command(
     OUTPUT "${ORTOS_CALC_ELF}"
     COMMAND "${CMAKE_COMMAND}" -E make_directory
@@ -198,6 +214,44 @@ add_custom_command(
 )
 add_custom_target(ortos_calc DEPENDS "${ORTOS_CALC_ELF}")
 add_dependencies(ortos_calc ortos_musl)
+
+add_custom_command(
+    OUTPUT "${ORTOS_UPD_ELF}"
+
+    COMMAND "${CMAKE_COMMAND}" -E make_directory
+            "${CMAKE_CURRENT_BINARY_DIR}/musl-tests"
+
+    COMMAND "${ORTOS_C_COMPILER}"
+            -m64
+            -static
+            -no-pie
+            -nostdlib
+            -Wl,-Ttext-segment=0x08000000
+            -Wl,-e,_start
+            -Wl,-z,noexecstack
+            "-I${ORTOS_MUSL_SYSROOT}/usr/include"
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../storage/home/tests/upd.c"
+            "-L${ORTOS_MUSL_SYSROOT}/usr/lib"
+            -lc
+            -lgcc
+            "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
+            -o "${ORTOS_UPD_ELF}"
+
+    DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/../storage/home/tests/upd.c"
+        "${ORTOS_MUSL_SYSROOT}/usr/include/stdio.h"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/libc.a"
+        "${ORTOS_MUSL_SYSROOT}/usr/lib/crtn.o"
+
+    VERBATIM
+)
+
+add_custom_target(ortos_upd DEPENDS "${ORTOS_UPD_ELF}")
+add_dependencies(ortos_upd ortos_musl)
 
 # ============================================================================
 # Kernel C sources

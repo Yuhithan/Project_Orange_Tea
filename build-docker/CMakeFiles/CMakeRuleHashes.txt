@@ -1,15 +1,19 @@
 # Hashes of file build rules.
+fea23d2fcc2f8b4e52cfaad39ba5ba2e /root/env/storage/home/tests/upd.elf
 1345d0a60c62f79928cdbe37b1f3d6d6 OrangeteaOS.iso
 88c043b96a76f7ab73794c52244f8e3e kernel.bin
 23722143d573049d8bdd90d7e3958109 src/CMakeFiles/orangetea_iso
 23722143d573049d8bdd90d7e3958109 src/CMakeFiles/ortos_calc
 23722143d573049d8bdd90d7e3958109 src/CMakeFiles/ortos_kernel
-8a75fc61acc0ea34fbc9903db296daf4 src/CMakeFiles/ortos_musl
+23722143d573049d8bdd90d7e3958109 src/CMakeFiles/ortos_musl
 23722143d573049d8bdd90d7e3958109 src/CMakeFiles/ortos_musl_smoke
 1e4050dfdc0c7691f62ec3f5fd7278ae src/CMakeFiles/ortos_sysroot
+23722143d573049d8bdd90d7e3958109 src/CMakeFiles/ortos_upd
 6281d02c9052f210cc690dd3fc1baf44 src/CMakeFiles/run_os
+afa5f1495570e2531e5040170706a431 src/musl-build/ortos-musl.stamp
 45b86c0a09320138f7b218f5237561f9 src/musl-tests/CALC.ELF
 052d1b7683ccb4ebfeff84d6cb7f32e6 src/musl-tests/MUSL.ELF
+92ab004b80aeb858bcad81db42c2b348 src/musl-tests/UPD.ELF
 af13e63f4cd9ac39f018e66e7222dc0e src/ortos-objects/address_space_ebd9b736d3f1031de4919995d5dd130f.o
 10babd6e1155cb1a4dcf62bbed4066cb src/ortos-objects/batch_537204d62c6daf1ccbaf37b4c5736023.o
 1632c17254591ac68b4e06bbe80cb01a src/ortos-objects/boot_994e40abdab8427d309198d1cddca0e4.o

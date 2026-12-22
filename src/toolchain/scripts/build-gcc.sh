@@ -2,6 +2,11 @@
 
 source "$(dirname "$0")/common.sh"
 
+if [ "$(uname -s)" != Linux ]; then
+    run_build_container build-gcc.sh
+    exit
+fi
+
 require_linux_build_host
 validate_jobs
 for command_name in make gcc g++ bison flex makeinfo patch tar wget; do
@@ -23,7 +28,7 @@ source_dir=$(ensure_source \
     "configure")
 apply_version_patch \
     "$source_dir" \
-    "$TOOLCHAIN_DIR/patches/gcc/gcc-$GCC_VERSION-myos.patch"
+    "$TOOLCHAIN_DIR/patches/gcc/gcc-$GCC_VERSION-ort.patch"
 
 if [ ! -d "$source_dir/gmp" ] ||
    [ ! -d "$source_dir/mpfr" ] ||

@@ -1,12 +1,12 @@
-From: MyOS toolchain
-Subject: [PATCH] Add x86_64-myos GCC target configuration
+From: ort toolchain
+Subject: [PATCH] Add x86_64-ort GCC target configuration
 
 --- a/config.sub
 +++ b/config.sub
 @@ -1748,3 +1748,3 @@
  	     | nsk* | powerunix* | genode* | zvmoe* | qnx* | emx* | zephyr* \
 -	     | fiwix* )
-+	     | fiwix* | myos* )
++	     | fiwix* | ort* )
  		;;
 --- a/gcc/config.gcc
 +++ b/gcc/config.gcc
@@ -14,25 +14,25 @@ Subject: [PATCH] Add x86_64-myos GCC target configuration
  x86_64-*-elf*)
  	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h"
  	;;
-+x86_64-*-myos*)
-+	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h myos/myos.h"
++x86_64-*-ort*)
++	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h ort/ort.h"
 +	;;
  x86_64-*-rtems*)
  	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h newlib-stdint.h i386/i386elf.h i386/x86-64.h i386/rtemself.h rtems.h"
  	;;
 --- /dev/null
-+++ b/gcc/config/myos/myos.h
++++ b/gcc/config/ort/ort.h
 @@ -0,0 +1,13 @@
-+/* GCC target definitions for MyOS.  */
-+#ifndef GCC_MYOS_H
-+#define GCC_MYOS_H
++/* GCC target definitions for ort.  */
++#ifndef GCC_ort_H
++#define GCC_ort_H
 +
 +#undef TARGET_OS_CPP_BUILTINS
 +#define TARGET_OS_CPP_BUILTINS() \
 +  do \
 +    { \
-+      builtin_define ("__myos__"); \
-+      builtin_define ("__MYOS__"); \
++      builtin_define ("__ort__"); \
++      builtin_define ("__ort__"); \
 +    } \
 +  while (0)
 +
@@ -41,4 +41,4 @@ Subject: [PATCH] Add x86_64-myos GCC target configuration
 +++ b/libgcc/config.host
 @@ -744,1 +744,1 @@
 -x86_64-*-elf* | x86_64-*-rtems*)
-+x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-myos*)
++x86_64-*-elf* | x86_64-*-rtems* | x86_64-*-ort*)

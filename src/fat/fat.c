@@ -96,9 +96,14 @@ static bool fat_is_end_cluster(uint32_t cluster)
     return cluster >= 0xFFF8;
 }
 
+static bool fat_is_valid_cluster(uint32_t cluster)
+{
+    return cluster >= 2 && cluster < g_cluster_count + 2;
+}
+
 static uint32_t fat_cluster_to_lba(uint32_t cluster)
 {
-    if (cluster < 2 || cluster >= g_cluster_count + 2) {
+    if (!fat_is_valid_cluster(cluster)) {
         return UINT32_MAX;
     }
     return g_data_start_lba +
@@ -217,10 +222,11 @@ bool FAT_Init(DISK *disk)
         g_data.bs.boot_sector_bytes[511] != 0xAA ||
         boot_sector->bytes_per_sector != FAT_SECTOR_SIZE ||
         boot_sector->sectors_per_cluster == 0 ||
+        boot_sector->sectors_per_cluster > 128 ||
         (boot_sector->sectors_per_cluster &
          (boot_sector->sectors_per_cluster - 1)) != 0 ||
         boot_sector->reserved_sectors == 0 ||
-        boot_sector->fat_count == 0 ||
+        boot_sector->fat_count == 0 || boot_sector->fat_count > 2 ||
         boot_sector->sectors_per_fat_16 == 0 ||
         boot_sector->root_entry_count == 0) {
         printf_("FAT: unsupported or invalid FAT12/16 volume\n");
@@ -230,16 +236,25 @@ bool FAT_Init(DISK *disk)
     total_sectors = boot_sector->total_sectors_16 != 0
                         ? boot_sector->total_sectors_16
                         : boot_sector->total_sectors_32;
+    if (total_sectors == 0) {
+        printf_("FAT: volume has no sectors\n");
+        return false;
+    }
     root_directory_bytes =
         (uint32_t)boot_sector->root_entry_count *
         sizeof(FAT_DirectoryEntry);
     uint32_t root_directory_sectors =
         (root_directory_bytes + FAT_SECTOR_SIZE - 1) / FAT_SECTOR_SIZE;
-    g_root_directory_lba =
-        boot_sector->reserved_sectors +
-        (uint32_t)boot_sector->fat_count *
+    uint64_t root_lba = (uint64_t)boot_sector->reserved_sectors +
+        (uint64_t)boot_sector->fat_count *
             boot_sector->sectors_per_fat_16;
-    g_data_start_lba = g_root_directory_lba + root_directory_sectors;
+    uint64_t data_lba = root_lba + root_directory_sectors;
+    if (data_lba > UINT32_MAX || data_lba >= total_sectors) {
+        printf_("FAT: invalid volume layout\n");
+        return false;
+    }
+    g_root_directory_lba = (uint32_t)root_lba;
+    g_data_start_lba = (uint32_t)data_lba;
 
     if (total_sectors <= g_data_start_lba) {
         printf_("FAT: invalid volume size\n");
@@ -259,19 +274,37 @@ bool FAT_Init(DISK *disk)
 
     fat_size_bytes =
         (uint32_t)boot_sector->sectors_per_fat_16 * FAT_SECTOR_SIZE;
+    uint32_t required_fat_bytes = g_fat_type == 12
+        ? ((g_cluster_count + 2) * 3 + 1) / 2
+        : (g_cluster_count + 2) * 2;
     if (fat_size_bytes > FAT_MAX_TABLE_SIZE ||
-        boot_sector->sectors_per_fat_16 > UINT8_MAX) {
+        fat_size_bytes < required_fat_bytes) {
         printf_("FAT: FAT table is too large\n");
         return false;
     }
 
-    if (!Disk_Read_Sectors(disk, boot_sector->reserved_sectors,
-                           (uint8_t)boot_sector->sectors_per_fat_16,
-                           g_fat_table)) {
-        printf_("FAT: unable to read FAT table\n");
-        return false;
+    for (uint32_t offset = 0;
+         offset < boot_sector->sectors_per_fat_16;) {
+        uint32_t remaining = boot_sector->sectors_per_fat_16 - offset;
+        uint8_t count = remaining > UINT8_MAX ? UINT8_MAX : (uint8_t)remaining;
+        if (!Disk_Read_Sectors(
+                disk,
+                boot_sector->reserved_sectors + offset,
+                count,
+                g_fat_table + offset * FAT_SECTOR_SIZE)) {
+            printf_("FAT: unable to read FAT table\n");
+            return false;
+        }
+        offset += count;
     }
     g_fat_size_bytes = fat_size_bytes;
+
+    if (g_fat_table[0] != boot_sector->media ||
+        g_fat_table[1] != 0xFF || g_fat_table[2] != 0xFF ||
+        (g_fat_type == 16 && g_fat_table[3] != 0xFF)) {
+        printf_("FAT: invalid reserved FAT entries\n");
+        return false;
+    }
 
     FAT_FileData *root = &g_data.root_directory;
     root->public.Handle = FAT_ROOT_HANDLE;
@@ -351,9 +384,12 @@ uint32_t FAT_Read(DISK *disk, FAT_File *file, uint32_t byte_count,
     uint32_t bytes_read = 0;
 
     if (!g_mounted || disk == 0 || file_data == 0 ||
-        (byte_count != 0 && data_out == 0) || !file_data->buffer_valid) {
+        (byte_count != 0 && data_out == 0)) {
         return 0;
     }
+
+    if (byte_count == 0 || !file_data->buffer_valid)
+        return 0;
 
     if (file_data->fixed_root || !file->IsDirectory) {
         if (file->Position >= file->Size) {
@@ -363,6 +399,20 @@ uint32_t FAT_Read(DISK *disk, FAT_File *file, uint32_t byte_count,
         if (byte_count > remaining) {
             byte_count = remaining;
         }
+    } else {
+        /* FAT directories have no reliable length in their directory entry.
+         * Bound traversal to one pass over the volume so a corrupt/cyclic
+         * cluster chain cannot make directory scans run forever. */
+        uint64_t capacity = (uint64_t)g_cluster_count *
+                            g_data.bs.boot_sector.sectors_per_cluster *
+                            FAT_SECTOR_SIZE;
+        if (capacity > UINT32_MAX)
+            capacity = UINT32_MAX;
+        if (file->Position >= capacity)
+            return 0;
+        uint32_t remaining = (uint32_t)(capacity - file->Position);
+        if (byte_count > remaining)
+            byte_count = remaining;
     }
 
     while (bytes_read < byte_count) {
@@ -425,6 +475,16 @@ static bool fat_make_short_name(const char *name, uint8_t short_name[11])
         short_name[i] = ' ';
     }
 
+    if (name[0] == '.' && name[1] == '\0') {
+        short_name[0] = '.';
+        return true;
+    }
+    if (name[0] == '.' && name[1] == '.' && name[2] == '\0') {
+        short_name[0] = '.';
+        short_name[1] = '.';
+        return true;
+    }
+
     while (*name != '\0') {
         char character = *name++;
         if (character == '.') {
@@ -434,7 +494,12 @@ static bool fat_make_short_name(const char *name, uint8_t short_name[11])
             in_extension = true;
             continue;
         }
-        if (character == '/' || character == '\\' || character == ' ') {
+        if (character == '/' || character == '\\' || character == ' ' ||
+            character < 0x21 || character == '"' || character == '*' ||
+            character == '+' || character == ',' || character == ':' ||
+            character == ';' || character == '<' || character == '=' ||
+            character == '>' || character == '?' || character == '[' ||
+            character == ']' || character == '|') {
             return false;
         }
 

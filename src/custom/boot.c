@@ -52,7 +52,7 @@ static void draw_loading_bar(uint8_t progress);
 static void loading_bar(uint8_t progress);
 static void draw_loading_bar(uint8_t progress);
 static void animate_logo(void);
-static void draw_logo(uint32_t frame);
+static void draw_logo(/*uint32_t frame*/);
 
 /* -------------------------------------------------
    Rectangle drawing
@@ -311,18 +311,18 @@ static void animate_logo(void)
 
         logo_frame++;
 
-        if (logo_frame >= IMAGE_FRAMES) {
-            logo_frame = 0;
-        }
+        //if (logo_frame >= IMAGE_FRAMES) {
+        //    logo_frame = 0;
+        //}
 
         draw_logo(logo_frame);
     }
 }
 
-static void draw_logo(uint32_t frame)
+static void draw_logo(/*uint32_t frame*/)
 {
-    if (frame >= IMAGE_FRAMES)
-        frame = 0;
+    //if (frame >= IMAGE_FRAMES)
+    //    frame = 0;
 
     for (uint32_t y = 0; y < logo_size; y++) {
 
@@ -335,9 +335,9 @@ static void draw_logo(uint32_t frame)
                 (uint32_t)((uint64_t)x * IMAGE_WIDTH / logo_size);
 
             uint32_t color =
-                ((uint32_t)logo_bitmap[frame][source_y][source_x][0] << 16) |
-                ((uint32_t)logo_bitmap[frame][source_y][source_x][1] << 8) |
-                (uint32_t)logo_bitmap[frame][source_y][source_x][2];
+                ((uint32_t)image_bitmap[source_y][source_x][0] << 16) |
+                ((uint32_t)image_bitmap[source_y][source_x][1] << 8) |
+                (uint32_t)image_bitmap[source_y][source_x][2];
 
             framebuffer_set_pixel(
                 logo_x + x,

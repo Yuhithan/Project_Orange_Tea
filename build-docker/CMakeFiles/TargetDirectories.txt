@@ -5,6 +5,7 @@
 /root/env/build-docker/src/CMakeFiles/ortos_musl.dir
 /root/env/build-docker/src/CMakeFiles/ortos_musl_smoke.dir
 /root/env/build-docker/src/CMakeFiles/ortos_calc.dir
+/root/env/build-docker/src/CMakeFiles/ortos_upd.dir
 /root/env/build-docker/src/CMakeFiles/ortos_kernel.dir
 /root/env/build-docker/src/CMakeFiles/orangetea_iso.dir
 /root/env/build-docker/src/CMakeFiles/run_os.dir

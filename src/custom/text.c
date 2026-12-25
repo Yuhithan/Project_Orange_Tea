@@ -44,6 +44,9 @@ void console_input_push(char character)
     console_input_buffer[head & (CONSOLE_INPUT_BUFFER_SIZE - 1)] =
         (unsigned char)character;
     console_input_head = (uint16_t)(head + 1);
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+    printf_("Input debug: queued char=0x%x\n", (unsigned char)character);
+#endif
 }
 
 int getchar(void)
@@ -442,6 +445,10 @@ void en_us_handle_input(struct KeyboardEvent event)
 {
     char character = en_us_read_character(event);
     if (character != '\0') {
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+        printf_("Input debug: translated char=0x%x\n",
+                (unsigned char)character);
+#endif
         console_input_push(character);
         printf_("%c", character);
     }

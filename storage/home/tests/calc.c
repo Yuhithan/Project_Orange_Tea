@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <math.h>
 // Only For ORT OS 3.4.7.[4]
 //calc --- 0.1  Copyright (c) Yuhithan 2026
 

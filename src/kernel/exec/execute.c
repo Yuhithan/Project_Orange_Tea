@@ -34,6 +34,8 @@
 #define DIET_NR_WRITE 1
 #define DIET_NR_OPEN 2
 #define DIET_NR_CLOSE 3
+#define DIET_NR_READV 19
+#define DIET_NR_WRITEV 20
 #define DIET_NR_POLL 7
 #define DIET_NR_MMAP 9
 #define DIET_NR_MUNMAP 11
@@ -274,6 +276,10 @@ static uint64_t syscall_read(
     if (length == 0)
         return 0;
     if (descriptor == 0) {
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+        printf_("Input debug: stdin read requested=%llu bytes.\n",
+                (unsigned long long)length);
+#endif
         uint8_t input[128];
         size_t count = 0;
         size_t limit = length < sizeof(input) ? (size_t)length : sizeof(input);
@@ -290,6 +296,10 @@ static uint64_t syscall_read(
                 input,
                 count))
             return (uint64_t)-EXEC_EFAULT;
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+        printf_("Input debug: stdin returned=%llu bytes.\n",
+                (unsigned long long)count);
+#endif
         return count;
     }
 
@@ -901,6 +911,10 @@ uint64_t elf_exec_diet_syscall_dispatch(
         number = ORTOS_SYSCALL_WRITE;
     } else if (number == DIET_NR_CLOSE) {
         number = ORTOS_SYSCALL_CLOSE;
+    } else if (number == DIET_NR_READV) {
+        number = ORTOS_SYSCALL_READV;
+    } else if (number == DIET_NR_WRITEV) {
+        number = ORTOS_SYSCALL_WRITEV;
     } else if (number == DIET_NR_POLL) {
         number = ORTOS_SYSCALL_POLL;
     } else if (number == DIET_NR_MMAP) {

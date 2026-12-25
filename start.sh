@@ -190,11 +190,11 @@ imagetools() {
         -v "$PWD:/root/env" \
         -w /root/env \
         ort-build \
-        sh -c 'python3 tools/gif_to_bmp.py src/sysasset/logo/logo.gif include/custom/logo.h'
+        sh -c 'python3 tools/image_to_bmp.py src/sysasset/logo/logo.png include/custom/logo.h'
 }
 
 OSrun() {
-    OSdisk
+    #OSdisk
     qemu-system-x86_64 -m 1G -snapshot -boot order=d \
         -drive file=storage.img,format=raw,if=ide,index=0 \
         -cdrom build-docker/OrangeteaOS.iso \

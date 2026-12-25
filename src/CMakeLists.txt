@@ -52,11 +52,17 @@ endforeach()
 set(ORTOS_BOOT_ARCH x86_64)
 option(ORTOS_ENABLE_MEMORY_TESTS "Run Phase 1 memory tests during boot" OFF)
 option(ORTOS_ENABLE_MUSL_TESTS "Run the musl smoke ELF during boot" OFF)
+# Keep input tracing available for bring-up, but quiet in normal builds.
+option(ORTOS_ENABLE_INPUT_DEBUG "Log keyboard-to-userspace input events" OFF)
 set(ORTOS_MUSL_SOURCE_DIR "${ORTOS_SOURCE_DIR}/libc/musl")
 set(ORTOS_MUSL_BUILD_DIR "${CMAKE_CURRENT_BINARY_DIR}/musl-build")
 set(ORTOS_MUSL_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/musl-sysroot")
 set(ORTOS_RUNTIME_SYSROOT "${CMAKE_CURRENT_BINARY_DIR}/sysroot")
 set(ORTOS_SHELL_ELF "${CMAKE_CURRENT_BINARY_DIR}/bin/shell.elf")
+set(ORTOS_SHELL_DEBUG_FLAGS)
+if(ORTOS_ENABLE_INPUT_DEBUG)
+    list(APPEND ORTOS_SHELL_DEBUG_FLAGS -DORTOS_ENABLE_INPUT_DEBUG)
+endif()
 set(ORTOS_KERNEL_BIN "${CMAKE_CURRENT_BINARY_DIR}/../kernel.bin")
 set(ORTOS_MUSL_AR "ar" CACHE STRING "Archive tool used to build musl")
 set(ORTOS_MUSL_RANLIB "ranlib" CACHE STRING "Ranlib tool used to build musl")
@@ -275,6 +281,7 @@ add_custom_command(
             "${ORTOS_MUSL_SYSROOT}/usr/lib/crt1.o"
             "${ORTOS_MUSL_SYSROOT}/usr/lib/crti.o"
             "${CMAKE_CURRENT_SOURCE_DIR}/userland/shell/shell.c"
+            ${ORTOS_SHELL_DEBUG_FLAGS}
             "-L${ORTOS_MUSL_SYSROOT}/usr/lib"
             -lc
             -lgcc
@@ -408,6 +415,9 @@ if(ORTOS_ENABLE_MEMORY_TESTS)
 endif()
 if(ORTOS_ENABLE_MUSL_TESTS)
     list(APPEND ORTOS_C_FLAGS -DORTOS_ENABLE_MUSL_TESTS)
+endif()
+if(ORTOS_ENABLE_INPUT_DEBUG)
+    list(APPEND ORTOS_C_FLAGS -DORTOS_ENABLE_INPUT_DEBUG)
 endif()
 
 # ============================================================================

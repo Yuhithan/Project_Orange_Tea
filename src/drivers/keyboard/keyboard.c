@@ -18,8 +18,9 @@ void keyboard_handler(void)
 
     uint8_t scan_code = ps2_read_scan_code();
 
-    /* Debug raw scancode */
-    // printf_("RAW SCANCODE: 0x%x\n", scan_code);
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+    printf_("Input debug: IRQ1 scancode=0x%x\n", scan_code);
+#endif
 
     if (scan_code == KEYBOARD_EXTENDED_SCAN_CODE) {
         is_extended = true;
@@ -47,6 +48,11 @@ void keyboard_handler(void)
 
     event.code = code;
 
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+    printf_("Input debug: key %s code=0x%x\n",
+            event.type == KEYBOARD_EVENT_TYPE_MAKE ? "make" : "break",
+            code);
+#endif
     keyboard_handler_user(event);
 }
 

@@ -221,6 +221,10 @@ void kmain(uint64_t multiboot_magic,
         boot_screen_wait_one_second();
     }
     keyboard_init();
+    keyboard_set_handler(en_us_handle_input);
+#ifdef ORTOS_ENABLE_INPUT_DEBUG
+    printf_("Input debug: keyboard IRQ handler ready.\n");
+#endif
 
     if (graphical_boot_screen) {
         boot_screen_update(100, "Starting shell...");

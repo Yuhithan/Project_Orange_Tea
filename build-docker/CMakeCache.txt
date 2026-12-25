@@ -204,6 +204,9 @@ ORTOS_C_COMPILER:FILEPATH=/usr/local/bin/x86_64-elf-gcc
 //Run the dietlibc smoke ELF during boot
 ORTOS_ENABLE_DIETLIBC_TESTS:BOOL=OFF
 
+//Log keyboard-to-userspace input events
+ORTOS_ENABLE_INPUT_DEBUG:BOOL=OFF
+
 //Run Phase 1 memory tests during boot
 ORTOS_ENABLE_MEMORY_TESTS:BOOL=OFF
 

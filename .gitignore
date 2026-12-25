@@ -1,1 +1,7 @@
 /toolchain/
+/build-docker/
+/build/
+/build-*/
+/cmake-build-*/
+/dist/
+/out/
